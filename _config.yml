@@ -1,0 +1,6 @@
+# Keep these projects in the repository without publishing them on GitHub Pages.
+exclude:
+  - "1f"
+  - "2f"
+  - "ext"
+  - "3f"
