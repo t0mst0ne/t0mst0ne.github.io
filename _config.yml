@@ -4,8 +4,3 @@ exclude:
   - "2f"
   - "ext"
   - "3f"
-
-include:
-  - "teaching/_headers"
-  - "teaching/.generated-site"
-  - "teaching/.nojekyll"
