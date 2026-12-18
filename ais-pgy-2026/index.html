@@ -1235,7 +1235,7 @@
             <label class="sim-check"><input type="checkbox" id="chkBpOk" checked><span><strong>血壓已達標 &lt;185/110 mmHg</strong>（可安全維持）</span></label>
             <label class="sim-check"><input type="checkbox" id="chkMismatch"><span><strong>具可挽救半影區</strong>（CTP/MRP 灌流不匹配或 DWI-FLAIR 不匹配）</span></label>
             <label class="sim-check"><input type="checkbox" id="chkEvtAvail" checked><span><strong>本院或轉診可取得機械取栓（EVT）</strong></span></label>
-            <label class="sim-check"><input type="checkbox" id="chkMinorDapt"><span><strong>非心因性輕微中風</strong>（NIHSS ≤3 或高風險 TIA ABCD² ≥4）</span></label>
+            <label class="sim-check"><input type="checkbox" id="chkMinorDapt"><span><strong>低分數非心因性（NIHSS ≤3）或高風險 TIA（ABCD² ≥4）</strong>（僅不適用 IVT/EVT 時給 21 天 DAPT）</span></label>
           </div>
 
           <div class="sim-select-row">
@@ -1666,8 +1666,11 @@
         '確認無其他禁忌後，使用 IV labetalol / nicardipine 安全降壓達標即刻給藥；切勿因降壓過度耽誤，達標後 24h 維持 <180/105 mmHg。');
     } else if (h <= 4.5) {
       ivtGiven = true;
+      const minorNote = minorDapt
+        ? ' 【教學重點】雖 NIHSS ≤3，但因屬「失能性症狀」（如嚴重失語），2026 指引優先 IVT 而非雙抗；若取消勾選「具失能性神經缺損」，將立即切換為 21 天 DAPT。'
+        : '';
       setBox('verdictIvt', 'go', '✅ 強烈建議立即 IVT（Class 1：TNK 0.25 mg/kg 或 Alteplase 0.9 mg/kg）',
-        `發病 ${h.toFixed(1)}h 具失能症狀且無禁忌：每治 100 人增約 10 位極佳預後（mRS 0–1，NNT≈10；sICH +2–3%）。目標 Door-to-Needle ≤60 分；若合併 LVO 仍須「先 IVT 再 EVT」。`);
+        `發病 ${h.toFixed(1)}h 具失能症狀且無禁忌：每治 100 人增約 10 位極佳預後（mRS 0–1，NNT≈10；sICH +2–3%），目標 Door-to-Needle ≤60 分。${minorNote}`);
     } else if (h <= 9) {
       if (mismatch && core === 'small') {
         ivtGiven = true;
@@ -1727,8 +1730,9 @@
 
     // 3. Secondary / Postacute Care
     if (ivtGiven) {
+      const daptHold = minorDapt ? '（雖 NIHSS ≤3，因已給 IVT 故 24h 內禁用 DAPT，待 24h 影像無出血再啟抗栓）' : '';
       setBox('verdictCare', 'info', '🛡️ 溶栓後 24 小時嚴格監護：禁抗血栓藥 ＋ BP <180/105 mmHg',
-        '收住 ICU / Stroke Unit 監測神經學與血壓，24 小時後追蹤影像確認無出血再啟動抗血小板或抗凝血劑；並同步完成心電圖、心律監測、血脂與 HbA1c 病因評估。');
+        `收住 ICU / Stroke Unit 監測神經學與血壓，24 小時後追蹤影像確認無出血再啟動抗血小板或抗凝血劑${daptHold}；並完成心律監測、血脂與 HbA1c 病因評估。`);
     } else if (minorDapt && vessel === 'none') {
       setBox('verdictCare', 'go', '💊 24 小時內啟動 21 天雙重抗血小板治療（DAPT）',
         'Aspirin 75–100 mg/日 ＋ Clopidogrel（Load 300/600 mg → 75 mg/日）× 21 天後改單藥（每千人減 19 例復發、增 2 例顱外出血）；合併高強度 Statin 與危險因子控制。');
