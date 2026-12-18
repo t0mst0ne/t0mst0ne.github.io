@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>急性缺血性中風治療全攻略（2026 JAMA 綜述 × AHA/ASA 指引）｜PGY 互動教學簡報</title>
+<style>
+  :root {
+    --navy: #162E52;
+    --navy-dark: #0D1E38;
+    --teal: #0F766E;
+    --teal-bright: #14B8A6;
+    --teal-soft: #E6F4F1;
+    --coral: #DC2626;
+    --coral-soft: #FEF2F2;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --purple: #6D28D9;
+    --purple-soft: #F5F3FF;
+    --blue-soft: #EFF6FF;
+    --ivory: #FAFAF7;
+    --white: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #334155;
+    --muted: #526071;
+    --border: #D9E2EC;
+    --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :where(a:any-link, button, input, select, [tabindex="0"]):focus-visible {
+    outline: 3px solid #0EA5E9;
+    outline-offset: 2px;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  .skip-link:focus {
+    position: fixed; left: 14px; top: 14px; z-index: 999;
+    background: var(--navy); color: var(--white); padding: 8px 14px;
+    border-radius: 8px; font-weight: 700; font-size: 14px;
+  }
+
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.14); z-index: 90; }
+  .progress-fill { height: 100%; width: 7.14%; background: linear-gradient(90deg, #14B8A6, #38BDF8); transition: width 0.3s ease; }
+
+  .deck-stage {
+    width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 14px 18px 66px;
+  }
+  .slide {
+    display: none; position: relative;
+    width: min(1440px, 96vw); height: min(820px, calc(100vh - 82px));
+    background: var(--ivory); border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,0.48);
+    overflow: hidden; flex-direction: column;
+  }
+  .slide.active { display: flex; }
+  .slide.active.animate-in { animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active { animation: none; }
+    .progress-fill, .cover-card, .ctrl-btn, .q-opt { transition: none; }
+  }
+
+  /* Cover */
+  .slide.cover {
+    background: linear-gradient(135deg, #0A192F 0%, #162E52 50%, #0D5B55 100%);
+    color: var(--white);
+  }
+  .cover-orb1 { position: absolute; right: -80px; top: -90px; width: 420px; height: 420px; border-radius: 50%; background: rgba(20,184,166,0.15); pointer-events: none; }
+  .cover-orb2 { position: absolute; left: -120px; bottom: -140px; width: 460px; height: 460px; border-radius: 50%; background: rgba(56,189,248,0.09); pointer-events: none; }
+  .cover-body {
+    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 44px 52px 34px;
+  }
+  .cover-kicker {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 999px;
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
+    font-size: 13.5px; font-weight: 700; letter-spacing: 0.4px; width: fit-content; color: #99F6E4;
+  }
+  .cover-title { font-size: 40px; font-weight: 800; line-height: 1.24; margin-top: 16px; letter-spacing: -0.4px; }
+  .cover-sub { font-size: 17.5px; color: #D1DDF0; line-height: 1.62; margin-top: 14px; max-width: 1020px; }
+  .cover-stats {
+    display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px;
+  }
+  .cstat {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 8px;
+  }
+  .cstat strong { font-size: 22px; color: #5EEAD4; font-weight: 800; }
+  .cstat span { font-size: 13px; color: #E2E8F0; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+  .cover-card {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: all 0.2s ease;
+    text-align: left; color: inherit; font-family: inherit;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .cover-card:hover { background: rgba(255,255,255,0.19); transform: translateY(-3px); border-color: #5EEAD4; }
+  .cover-card .cno { font-size: 11.5px; font-weight: 800; color: #5EEAD4; letter-spacing: 0.8px; }
+  .cover-card h2 { font-size: 16px; color: var(--white); font-weight: 800; line-height: 1.3; }
+  .cover-card p { font-size: 13px; color: #D8E2F0; line-height: 1.48; }
+  .cover-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px; font-size: 12.8px; color: #CBD5E1;
+  }
+
+  /* Standard slide chrome */
+  .s-topbar { height: 5px; background: linear-gradient(90deg, var(--navy), var(--teal)); flex-shrink: 0; }
+  .s-header {
+    padding: 13px 32px 10px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border); background: var(--white); flex-shrink: 0;
+  }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: var(--teal); color: var(--white); white-space: nowrap; letter-spacing: 0.3px;
+  }
+  .badge.navy { background: var(--navy); }
+  .badge.coral { background: var(--coral); }
+  .badge.amber { background: var(--amber); }
+  .badge.purple { background: var(--purple); }
+  .s-title { font-size: 21.5px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .s-main {
+    flex: 1; padding: 14px 30px 10px; display: flex; flex-direction: column; gap: 10px;
+    overflow: hidden; min-height: 0;
+  }
+  .s-footer {
+    padding: 7px 30px; border-top: 1px solid var(--border); background: #F1F5F9;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    font-size: 11.8px; color: var(--muted); flex-shrink: 0;
+  }
+  .s-footer a { color: var(--teal); font-weight: 700; }
+  .s-footer .pnum { font-weight: 800; color: var(--navy); white-space: nowrap; }
+
+  /* Layouts & Cards */
+  .row { display: flex; gap: 14px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; min-height: 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 15px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); position: relative;
+    display: flex; flex-direction: column; justify-content: flex-start; min-height: 0;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
+    border-radius: 4px; background: var(--teal);
+  }
+  .card.navy::before { background: var(--navy); }
+  .card.coral::before { background: var(--coral); }
+  .card.amber::before { background: var(--amber); }
+  .card.purple::before { background: var(--purple); }
+  .card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 6px; padding-left: 5px; line-height: 1.3; }
+  .card.coral h3 { color: #B91C1C; }
+  .card.amber h3 { color: #92400E; }
+  .card.purple h3 { color: var(--purple); }
+  .card p { font-size: 13.3px; line-height: 1.5; color: var(--slate); padding-left: 5px; }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 5.5px; padding-left: 5px; }
+  .bullets li { font-size: 13.2px; line-height: 1.46; color: var(--slate); }
+  .bullets li strong { color: var(--navy); }
+  .bullets.dense li { font-size: 12.6px; line-height: 1.42; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }
+  .kpi {
+    background: var(--white); border: 1px solid var(--border); border-radius: 11px;
+    padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .kpi .klabel { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .kpi .kval { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.18; }
+  .kpi .kval.teal { color: var(--teal); }
+  .kpi .kval.coral { color: var(--coral); }
+  .kpi .ksub { font-size: 11.3px; color: var(--slate); line-height: 1.32; }
+
+  .banner {
+    background: var(--teal-soft); border: 1px solid #99F6E4; border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; line-height: 1.48; color: #134E4A; flex-shrink: 0;
+  }
+  .banner.amber { background: var(--amber-soft); border-color: #FCD34D; color: #78350F; }
+  .banner.coral { background: var(--coral-soft); border-color: #FCA5A5; color: #7F1D1D; }
+  .banner.navy { background: var(--blue-soft); border-color: #BFDBFE; color: #1E3A8A; }
+  .banner .blabel { font-weight: 800; }
+
+  /* Figure container */
+  .fig-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 11px 7px; display: flex; flex-direction: column; min-height: 0;
+    box-shadow: var(--shadow); margin: 0;
+  }
+  .fig-btn {
+    flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: none; border-radius: 8px; overflow: hidden; cursor: zoom-in;
+    position: relative; padding: 2px;
+  }
+  .fig-btn img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .zoom-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--navy); color: #FFF; font-size: 10.8px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+  }
+  .fig-btn:hover { background: #F8FAFC; }
+  .fig-cap {
+    margin-top: 6px; font-size: 11.6px; color: var(--muted); line-height: 1.4;
+    border-top: 1px dashed var(--border); padding-top: 6px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .fig-cap-text { flex: 1; }
+  .fig-cap-zoom {
+    flex-shrink: 0; background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE;
+    font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Responsive accessible tables (modern-web-guidance: responsive-table) */
+  .table-wrapper {
+    overflow: auto; max-inline-size: 100%; min-height: 0;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--white);
+    container-type: inline-size;
+  }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); }
+  caption {
+    text-align: left; font-size: 12.2px; font-weight: 800; color: var(--navy);
+    padding: 6px 12px; background: #F1F5F9; border-bottom: 1px solid var(--border);
+  }
+  thead { position: sticky; inset-block-start: 0; z-index: 2; }
+  thead th {
+    background: var(--navy); color: var(--white); font-size: 12.6px; font-weight: 700;
+    padding: 8px 11px; text-align: left; border-bottom: 1px solid #0F2340;
+  }
+  tbody th {
+    position: sticky; inset-inline-start: 0; z-index: 1;
+    background: #F8FAFC; font-weight: 800; color: var(--navy); text-align: left;
+    font-size: 12.5px; padding: 7.5px 11px; border-top: 1px solid var(--border); vertical-align: top;
+  }
+  tbody td {
+    font-size: 12.5px; padding: 7.5px 11px; border-top: 1px solid var(--border);
+    line-height: 1.42; vertical-align: top; color: var(--slate);
+  }
+  tbody tr:nth-child(even) td { background: #FAFBFD; }
+  tbody tr:nth-child(even) th { background: #F1F5F9; }
+  table.compact thead th { font-size: 12px; padding: 6.5px 9px; }
+  table.compact tbody th, table.compact tbody td { font-size: 11.9px; padding: 6.5px 9px; line-height: 1.38; }
+
+  @container (width < 360px) {
+    .table-wrapper table, .table-wrapper caption, .table-wrapper thead, .table-wrapper tbody,
+    .table-wrapper tr, .table-wrapper th, .table-wrapper td { display: block; width: 100%; }
+    .table-wrapper thead { display: none; }
+    .table-wrapper tbody tr { margin-block-end: 0.75rem; border-bottom: 2px solid var(--border); }
+    .table-wrapper tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: #E2E8F0; }
+    .table-wrapper td[data-label]::before { content: attr(data-label) "："; font-weight: 800; color: var(--navy); }
+  }
+  table.spacious thead th { font-size: 13px; padding: 10px 13px; }
+  table.spacious tbody th, table.spacious tbody td { font-size: 13px; padding: 11.5px 13px; line-height: 1.5; }
+
+  /* Interactive Simulator (Slide 12) + modern-web-guidance: slider */
+  .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; flex: 1; min-height: 0; }
+  .sim-panel {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+  .preset-btn {
+    border: 1.5px solid var(--border); background: #F8FAFC; color: var(--navy);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; min-block-size: 28px; transition: all 0.15s;
+  }
+  .preset-btn:hover, .preset-btn.active { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .slider-block { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .slider-head label { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .slider-val { font-size: 18px; font-weight: 800; color: var(--teal); }
+  .slider-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  input[type="range"].stroke-slider {
+    --slider-track-size: 0.5rem;
+    --slider-thumb-size: 1.2rem;
+    --slider-track-radius: 999px;
+    --slider-thumb-radius: 50%;
+    --slider-track-color: #CBD5E1;
+    --slider-fill-color: #0F766E;
+    --slider-thumb-color: #162E52;
+    --slider-direction: to right;
+    --attr-min: attr(min type(<number>), 0.5);
+    --attr-max: attr(max type(<number>), 24);
+    --control-value: attr(value type(<number>), 2.5);
+    --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2rem;
+    margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+  }
+  @supports not (opacity: progress(1, 0, 100)) {
+    input[type="range"].stroke-slider {
+      --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+    }
+  }
+  input[type="range"].stroke-slider::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size); border: 0; border-radius: var(--slider-track-radius);
+    background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+  }
+  input[type="range"].stroke-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    inline-size: var(--slider-thumb-size); block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 2px solid #FFFFFF; border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color); box-shadow: 0 2px 6px rgba(15,23,42,0.28);
+  }
+  input[type="range"].stroke-slider::-moz-range-track {
+    block-size: var(--slider-track-size); border: 0; border-radius: var(--slider-track-radius);
+    background: var(--slider-track-color);
+  }
+  input[type="range"].stroke-slider::-moz-range-progress {
+    block-size: var(--slider-track-size); border-radius: var(--slider-track-radius);
+    background: var(--slider-fill-color);
+  }
+  input[type="range"].stroke-slider::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size); block-size: var(--slider-thumb-size);
+    border: 2px solid #FFFFFF; border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+
+  .sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .sim-check {
+    display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px;
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 9px;
+    font-size: 12.2px; line-height: 1.35; cursor: pointer;
+  }
+  .sim-check:hover { border-color: var(--teal); background: #F0FDFA; }
+  .sim-check input { margin-top: 2px; accent-color: var(--teal); width: 15px; height: 15px; flex-shrink: 0; }
+  .sim-select-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .sim-field { display: flex; flex-direction: column; gap: 3px; }
+  .sim-field label { font-size: 11.8px; font-weight: 800; color: var(--navy); }
+  .sim-field select {
+    padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--white); font-size: 12.2px; font-family: inherit; color: var(--ink);
+  }
+
+  .verdict-box {
+    border-radius: 11px; padding: 11px 14px; border: 1.5px solid var(--border);
+    background: #F8FAFC; display: flex; flex-direction: column; gap: 4px;
+  }
+  .verdict-box.go { background: #ECFDF5; border-color: #34D399; }
+  .verdict-box.warn { background: var(--amber-soft); border-color: #FBBF24; }
+  .verdict-box.stop { background: var(--coral-soft); border-color: #F87171; }
+  .verdict-box.info { background: var(--blue-soft); border-color: #93C5FD; }
+  .verdict-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); }
+  .verdict-box.go .verdict-tag { color: #065F46; }
+  .verdict-box.warn .verdict-tag { color: #92400E; }
+  .verdict-box.stop .verdict-tag { color: #991B1B; }
+  .verdict-box.info .verdict-tag { color: #1E40AF; }
+  .verdict-title { font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .verdict-desc { font-size: 12.6px; line-height: 1.48; color: var(--slate); }
+
+  /* Quiz (Slide 13) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; flex: 1; min-height: 0; }
+  .q-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; min-height: 0;
+  }
+  .q-num { font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.5px; }
+  .q-card h3 { font-size: 13.6px; color: var(--navy); line-height: 1.45; font-weight: 800; }
+  .q-opt {
+    padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: #F8FAFC; font-size: 12.5px; text-align: left; cursor: pointer;
+    line-height: 1.38; transition: all 0.15s; font-family: inherit; color: var(--slate);
+    min-block-size: 32px;
+  }
+  .q-opt:hover { border-color: var(--teal); background: #F0FDFA; }
+  .q-opt.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; font-weight: 700; }
+  .q-opt.wrong { border-color: var(--coral); background: var(--coral-soft); color: #7F1D1D; }
+  .q-fb {
+    display: none; margin-top: auto; padding: 8px 10px; border-radius: 8px;
+    background: #F1F5F9; font-size: 12px; line-height: 1.44; color: var(--slate);
+    border-left: 3px solid var(--teal);
+  }
+  .q-fb.show { display: block; }
+
+  /* Bottom Control Bar */
+  .controls {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 6px 13px; display: flex; align-items: center; gap: 7px; z-index: 95; color: #F8FAFC;
+    max-width: 96vw;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.11); border: none; color: #F8FAFC;
+    padding: 6px 11px; border-radius: 999px; font-size: 12.6px; cursor: pointer;
+    font-family: inherit; font-weight: 600; transition: background 0.15s; white-space: nowrap;
+    min-block-size: 30px;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.23); }
+  .ctrl-btn.playing { background: var(--teal); }
+  .ctrl-btn.active { background: #0284C7; }
+  select.ctrl-btn { appearance: none; -webkit-appearance: none; padding: 6px 10px; text-align: center; }
+  select.ctrl-btn option { background: #0F172A; color: #F8FAFC; }
+  .ctrl-page { font-size: 12.8px; font-weight: 800; min-width: 62px; text-align: center; color: #5EEAD4; }
+
+  /* Notes Drawer */
+  .notes-drawer {
+    position: fixed; bottom: 62px; left: 50%; transform: translateX(-50%);
+    width: min(1060px, 92vw); max-height: 225px; overflow-y: auto;
+    background: rgba(15, 23, 42, 0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.38);
+    border-radius: 14px; padding: 13px 18px; display: none; z-index: 92;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .notes-head h3 { color: #5EEAD4; font-size: 13px; font-weight: 800; }
+  .notes-drawer p { font-size: 13.6px; line-height: 1.65; white-space: pre-line; }
+
+  /* Native Modal Dialogs (modern-web-guidance: dialog + light-dismiss-a-dialog) */
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    border: none;
+    background: transparent;
+    max-width: 96vw;
+    max-height: 94vh;
+    padding: 0;
+    overflow: visible;
+  }
+  dialog::backdrop {
+    background: rgba(10, 18, 34, 0.90);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  dialog.lightbox-dialog[open] {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #0F172A; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
+    padding: 16px 20px; width: min(1240px, 94vw); max-height: 92vh; color: #F8FAFC;
+  }
+  .lb-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lb-top h1 { font-size: 15px; font-weight: 700; color: #99F6E4; }
+  .lb-img-box { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; width: 100%; overflow: auto; }
+  .lb-img-box img { max-width: 100%; max-height: 76vh; background: #FFFFFF; border-radius: 10px; padding: 8px; object-fit: contain; }
+  .lb-cap { color: #CBD5E1; font-size: 13px; margin-top: 10px; text-align: center; line-height: 1.48; max-width: 1040px; }
+
+  dialog.grid-dialog[open] {
+    display: flex; flex-direction: column;
+    background: #0F172A; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
+    padding: 24px 28px; width: min(1140px, 94vw); max-height: 88vh; color: #F8FAFC;
+    overflow-y: auto;
+  }
+  .grid-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .grid-top h1 { font-size: 18px; font-weight: 800; color: #F8FAFC; }
+  .grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 11px; }
+  .grid-item {
+    background: #1E293B; border: 1.5px solid #334155; border-radius: 11px; padding: 13px 15px;
+    color: #F8FAFC; cursor: pointer; text-align: left; font-family: inherit;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 11.5px; font-weight: 800; }
+  .grid-item .gtitle { font-size: 13.8px; font-weight: 700; line-height: 1.35; }
+
+  /* References slide */
+  .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; font-size: 11.4px; line-height: 1.46; color: var(--slate); padding-left: 4px; }
+  .ref-grid div strong { color: var(--navy); }
+
+  /* Capture mode (?qa=1) hides bottom floating controls */
+  body.qa-mode .controls, body.qa-mode .notes-drawer, body.qa-mode .progress-track { display: none !important; }
+  body.qa-mode .deck-stage { padding: 0; background: var(--ivory); }
+  body.qa-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+  body.qa-mode .slide.active { animation: none !important; }
+
+  /* Print / Export PDF */
+  @media print {
+    html, body { height: auto; overflow: visible; background: #FFF; }
+    .progress-track, .controls, .notes-drawer, dialog { display: none !important; }
+    .deck-stage { display: block; height: auto; width: auto; padding: 0; }
+    .slide {
+      display: flex !important; width: 100% !important; height: 100vh !important;
+      page-break-after: always; break-after: page; border-radius: 0; box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<a href="#slides" class="skip-link visually-hidden">跳到投影片主內容</a>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+<div aria-live="polite" class="visually-hidden" id="liveAnnouncer"></div>
+
+<main class="deck-stage" id="slides" tabindex="-1">
+
+  <!-- ==================== SLIDE 01: COVER ==================== -->
+  <section class="slide cover active" data-title="封面：急性缺血性中風治療全攻略"
+    data-notes="【PGY】學長，下週我要輪值神經內科急診班了，聽說 2026 年 AHA/ASA 急性缺血性中風指引和 JAMA 最新綜述有滿多重大更新，值班到底該怎麼快速判斷溶栓和取栓？
+【主治】沒問題，這份 14 頁簡報就是專為 PGY 值班設計的實戰地圖。核心觀念只有一句：急性中風已經從過去死守『幾小時』的純時間窗，全面轉向『影像證實還有可救半影區』的組織窗。接下來我們從病生理、IVT、EVT 到值班互動模擬器，帶你一步一步打通關！">
+    <div class="cover-orb1" aria-hidden="true"></div>
+    <div class="cover-orb2" aria-hidden="true"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">PGY 臨床神經學值班教學 · 2026 JAMA Review × 2026 AHA/ASA Guidelines</div>
+        <h1 class="cover-title">急性缺血性中風治療全攻略：<br>從時間窗到組織窗的實戰決策</h1>
+        <p class="cover-sub">
+          完整整合 Albers &amp; Heit (2026) <em>JAMA</em> 臨床綜述與 2026 AHA/ASA 最新治療指引，結合國際期刊原圖、血壓與禁忌紅線、大核心／基底動脈取栓證據，以及急診互動決策模擬器。
+        </p>
+        <div class="cover-stats">
+          <div class="cstat"><strong>0–24h</strong><span>組織影像導向再灌流</span></div>
+          <div class="cstat"><strong>NNT ≈ 10</strong><span>≤3h IVT 極佳預後 (mRS 0–1)</span></div>
+          <div class="cstat"><strong>NNT ≈ 4–5</strong><span>LVO 機械取栓功能獨立</span></div>
+          <div class="cstat"><strong>8 張原圖</strong><span>全採期刊 300 DPI 原圖</span></div>
+        </div>
+      </div>
+
+      <div class="cover-grid" role="group" aria-label="四大章節快速導覽">
+        <button type="button" class="cover-card" onclick="goSlide(1)">
+          <span class="cno">CHAPTER 01 · P.2–4</span>
+          <h2>病生理、定位與影像</h2>
+          <p>病因分型、前／後循環定位、Stroke Mimics 與核心－半影區模型</p>
+        </button>
+        <button type="button" class="cover-card" onclick="goSlide(4)">
+          <span class="cno">CHAPTER 02 · P.5–7</span>
+          <h2>流程與靜脈溶栓 IVT</h2>
+          <p>住院決策樹、Tenecteplase 實證、血壓紅線與 4.5–24h 延伸溶栓警訊</p>
+        </button>
+        <button type="button" class="cover-card" onclick="goSlide(7)">
+          <span class="cno">CHAPTER 03 · P.8–10</span>
+          <h2>血管內取栓術 EVT</h2>
+          <p>0–24h LVO、大核心 ASPECTS 3–5、基底動脈阻塞與 MeVO／IA 爭議</p>
+        </button>
+        <button type="button" class="cover-card" onclick="goSlide(10)">
+          <span class="cno">CHAPTER 04 · P.11–14</span>
+          <h2>非再灌流與互動實戰</h2>
+          <p>21 天 DAPT、AF 抗凝血、急診決策模擬器與 3 大 PGY 值班陷阱題</p>
+        </button>
+      </div>
+
+      <div class="cover-meta">
+        <span>核心主文獻：Albers GW, Heit JJ. <em>JAMA</em>. 2026;336(22):2086–2097 · DOI: 10.1001/jama.2026.19482（PMID 43018963）</span>
+        <span>快捷鍵：← / → 換頁 · P 語音導覽 · N 雙人逐字稿 · G 總覽 · 點圖可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 02: EPIDEMIOLOGY & RISK FACTORS ==================== -->
+  <section class="slide" data-title="流行病學、病因分型與可修正危險因子"
+    data-notes="【PGY】學長，臨床上遇到缺血性中風，我們最常要先釐清哪幾種病因？還有家屬常問為什麼會中風，哪個危險因子影響最大？
+【主治】這頁的數字很值得記下來。全球每年有 1,320 萬人中風，約 64% 是缺血性；病因大致分成四大塊：大動脈硬化、心因性栓塞、小血管阻塞各佔約兩成二到兩成三，還有約 26% 屬於不明原因的隱源性中風。危險因子裡，高血壓的族群歸因分率高達四成，是頭號敵人；心房顫動則會把風險拉高四到五倍。但要提醒自己，PAF 是族群統計概念，不能直接等同單一病人的個人歸因喔。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge navy">01 流行病學</span>
+      <h2 class="s-title">全球疾病負擔、病因分型與可修正危險因子（Table 1）</h2>
+    </header>
+    <div class="s-main">
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="klabel">全球年發病（2023）</span>
+          <span class="kval">1,320 萬例</span>
+          <span class="ksub">第 3 大死因（680 萬死；~64% 缺血性）</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">美國年發病（2023）</span>
+          <span class="kval">79.5 萬例</span>
+          <span class="ksub">第 4 大死因（16.3 萬死；85–87% 缺血性）</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">三大明確病因分佈</span>
+          <span class="kval teal">23% / 22% / 22%</span>
+          <span class="ksub">大動脈硬化 · 心因性栓塞 · 小血管阻塞</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">不明原因／其他</span>
+          <span class="kval coral">26% / 3%</span>
+          <span class="ksub">隱源性中風佔比高，需完整心律與血管檢查</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="t1-cap" class="table-wrapper">
+        <table class="spacious">
+          <caption id="t1-cap">表 1：缺血性中風主要可修正與可治療危險因子（整理自 Albers &amp; Heit, JAMA 2026 Table 1）</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 16%;">危險因子</th>
+              <th scope="col" style="width: 21%;">相對風險 / 關聯強度</th>
+              <th scope="col" style="width: 28%;">絕對風險 / 族群歸因分率（PAF）</th>
+              <th scope="col" style="width: 35%;">PGY 臨床判讀與衛教重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">高血壓（HTN）</th>
+              <td data-label="相對風險"><strong>約 2–4 倍</strong>風險增加</td>
+              <td data-label="族群效應">全球中風 <strong>PAF ≈ 40%</strong></td>
+              <td data-label="臨床重點">最重要且最盛行之可修正因子；降壓可大幅降低中風發生率。</td>
+            </tr>
+            <tr>
+              <th scope="row">心房顫動（AF）</th>
+              <td data-label="相對風險"><strong>約 4–5 倍</strong>風險增加</td>
+              <td data-label="族群效應">佔所有缺血性中風 <strong>20%–25%</strong></td>
+              <td data-label="臨床重點">最主要心因性栓塞來源；絕對風險隨年齡與 CHA₂DS₂-VASc 上升。</td>
+            </tr>
+            <tr>
+              <th scope="row">吸菸</th>
+              <td data-label="相對風險"><strong>約 1.9 倍</strong>風險增加</td>
+              <td data-label="族群效應">全球中風 <strong>PAF ≈ 10%</strong></td>
+              <td data-label="臨床重點">具劑量累積效應；戒菸後中風風險可顯著下降。</td>
+            </tr>
+            <tr>
+              <th scope="row">糖尿病（DM）</th>
+              <td data-label="相對風險"><strong>約 2.0–2.3 倍</strong>風險增加</td>
+              <td data-label="族群效應">全球中風 <strong>PAF ≈ 5%–10%</strong></td>
+              <td data-label="臨床重點">病程越長或合併高血壓與血脂異常時風險倍增。</td>
+            </tr>
+            <tr>
+              <th scope="row">血脂異常（LDL-C）</th>
+              <td data-label="相對風險">LDL-C 每降 1 mmol/L（38.7 mg/dL），主要血管事件降 <strong>20%–25%</strong></td>
+              <td data-label="族群效應">10 年風險 15% 者，降 1 mmol/L 可預防約 <strong>3.5 例 / 100 人</strong></td>
+              <td data-label="臨床重點">基線心血管風險越高，積極降脂（statin）之絕對獲益越大。</td>
+            </tr>
+            <tr>
+              <th scope="row">缺乏運動 / 肥胖</th>
+              <td data-label="相對風險">久坐 <strong>+20%</strong>；BMI 每增 5 單位 <strong>+20%</strong></td>
+              <td data-label="族群效應">缺乏運動 PAF ≈ 3%–5%；肥胖多透過三高間接介導</td>
+              <td data-label="臨床重點">規律運動（30 分鐘/天，5 天/週）與控制中心型肥胖可降風險。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="banner amber">
+        <span class="blabel">⚠️ EBM 讀表陷阱提醒：</span>
+        PAF（Population-Attributable Fraction）代表「族群層面可歸因於該因子的比例」，<strong>不可直接解讀為單一病人的個人歸因風險</strong>；另病因分型（65 篇統合分析）在不同種族有差異，台灣與亞洲族群之顱內動脈粥狀硬化（ICAD）比例顯著高於歐美。
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Table 1（引 INTERSTROKE、Ornello 2018 等）｜<a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a></span>
+      <span class="pnum">02 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 03: VASCULAR ANATOMY & MIMICS ==================== -->
+  <section class="slide" data-title="血管解剖定位：前循環 vs 後循環與 Stroke Mimics"
+    data-notes="【PGY】急診常常會碰到病人突然頭暈或單側無力，在安排影像前，我們怎麼用症狀快速區分前循環跟後循環中風，又有哪些假中風最容易踩雷？
+【主治】看 JAMA 原圖 1A 最清楚。前循環最常見是中大腦動脈 MCA，典型就是對側偏癱加上感覺喪失，而且臉跟手臂往往比腳重；左腦常伴隨失語症，右腦則容易半側忽略。但值班最容易漏掉的是後循環！只要病人有眩暈合併複視、吞嚥困難、口齒不清、雙側無力或意識改變，絕對不能當成單純耳石症放回家。另外最重要的鐵律：打溶栓針前一定要先測血糖，排除低血糖這個最經典的 stroke mimic！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge navy">01 解剖與鑑別</span>
+      <h2 class="s-title">前循環 vs 後循環血管定位與急診 Stroke Mimics 鑑別</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <figure class="fig-card" style="flex: 1.38;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Albers 2026 JAMA Figure 1A 腦血管解剖與症狀對照圖">
+            <img src="assets/figures/albers2026-fig1a.png" alt="Albers & Heit 2026 JAMA Figure 1A：前循環（ICA、MCA、ACA）與後循環（椎動脈、基底動脈、PCA、小腦動脈）供血區與典型缺血性中風症狀">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 1A）：</strong>腦部前後循環動脈解剖與對應中風表現（原件由圖書館列印本擷取為灰階，未改動內容）。Albers &amp; Heit, <em>JAMA</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="col" style="flex: 0.92;">
+          <div class="card navy">
+            <h3>前循環（以 MCA 最常見，佔 10%–15%）</h3>
+            <ul class="bullets dense">
+              <li><strong>供血範圍：</strong>額葉、頂葉及部分顳葉、枕葉。</li>
+              <li><strong>典型表現：</strong>對側偏癱與偏身感覺喪失（<strong>臉／手臂常重於下肢</strong>）、視野缺損。</li>
+              <li><strong>皮質徵象：</strong>優勢半球 → <strong>失語症（Aphasia）</strong>；非優勢半球 → <strong>半側忽略（Hemineglect）</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="card coral">
+            <h3>後循環（椎／基底／PCA）— 值班高漏診區！</h3>
+            <ul class="bullets dense">
+              <li><strong>供血範圍：</strong>腦幹、小腦、枕葉後內側。</li>
+              <li><strong>關鍵警訊（5D + 意識）：</strong>眩暈（Vertigo）、<strong>複視（Diplopia）</strong>、<strong>吞嚥困難（Dysphagia）</strong>、<strong>構音障礙（Dysarthria）</strong>、雙側無力、意識障礙。</li>
+            </ul>
+          </div>
+
+          <div class="card amber" style="flex: 1;">
+            <h3>Stroke Mimics 與急診第一步</h3>
+            <ul class="bullets dense">
+              <li><strong>溶栓前必做：指尖或靜脈血糖</strong>（排除低血糖假性中風！）。</li>
+              <li><strong>常見鑑別：</strong>急性前庭症候群、嚴重低血鈉、藥物／酒精中毒、癲癇（Todd paralysis）、偏頭痛先兆、轉化症。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>原圖出處：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Fig. 1A｜<a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a></span>
+      <span class="pnum">03 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 04: CORE-PENUMBRA & IMAGING ==================== -->
+  <section class="slide" data-title="核心－缺血半影區模型與急性神經影像策略"
+    data-notes="【PGY】學長，以前教科書都說過了 4.5 小時或 6 小時就不能治療，為什麼現在常常看到過了十幾個小時還在做灌流攝影跟取栓？
+【主治】這就是這十年中風治療最大的典範轉移：核心－缺血半影區模型。核心是已經不可逆壞死的腦組織，周圍的半影區則是暫時缺血罷工、但趕快打通就能救回來的區域。每位病人的側枝循環差很多，側枝好的人過了 12 小時還有一大片半影區可救。看原圖 1B 這三位 M1 阻塞病人：早時間窗可以直接靠 NCCT 加 CTA 就上取栓，晚時間窗則靠 CTP 或 MRI 灌流找出不匹配區域。但切記一件事：發病 4.5 小時內符合溶栓條件，千萬不要為了等 CTA 或 CTP 而延誤打針！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge navy">01 影像典範</span>
+      <h2 class="s-title">核心－缺血半影區模型與三大急性神經影像路徑（Fig. 1B）</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <figure class="fig-card" style="flex: 1.42;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Albers 2026 JAMA Figure 1B 三位急性 M1 阻塞病人影像與取栓前後血管攝影">
+            <img src="assets/figures/albers2026-fig1b.png" alt="Albers & Heit 2026 JAMA Figure 1B：三位 M1 阻塞病人之急性影像策略（Patient 1：CTA+NCCT；Patient 2：CTA+CTP 核心與半影區；Patient 3：MRA+DWI+MRP）及取栓前後血管攝影">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 1B）：</strong>3 種急性影像組合與取栓前後 DSA（箭頭標示阻塞與再通；原版彩圖中粉紅為核心、綠色為半影區，此列印本為灰階對比）。Albers &amp; Heit, <em>JAMA</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="col" style="flex: 0.92;">
+          <div class="card">
+            <h3>核心 vs 半影區：為何「組織窗」取代「純時間窗」</h3>
+            <ul class="bullets dense">
+              <li><strong>梗塞核心（Core）：</strong>腦血流嚴重低下、電生理喪失、細胞不可逆壞死（CTP 嚴重 CBF 下降或 DWI 細胞毒性水腫）。</li>
+              <li><strong>缺血半影區（Penumbra）：</strong>中度低灌流、功能受損但尚未壞死；<strong>側枝循環（Collaterals）</strong>決定核心擴張快慢（Fast vs Slow progressors）。</li>
+            </ul>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="img-perf-cap" class="table-wrapper">
+            <table class="compact">
+              <caption id="img-perf-cap">急性神經影像診斷效能比較</caption>
+              <thead>
+                <tr>
+                  <th scope="col">檢查工具</th>
+                  <th scope="col">敏感度</th>
+                  <th scope="col">特異度</th>
+                  <th scope="col">核心角色</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">NCCT (&lt;6h)</th>
+                  <td data-label="敏感度">40%–60%</td>
+                  <td data-label="特異度">~87%</td>
+                  <td data-label="核心角色">最快排除出血；決定 IVT</td>
+                </tr>
+                <tr>
+                  <th scope="row">DWI-MRI (+ADC)</th>
+                  <td data-label="敏感度"><strong>80%–96%</strong></td>
+                  <td data-label="特異度"><strong>95%–100%</strong></td>
+                  <td data-label="核心角色">數分鐘檢出；分急性／陳舊</td>
+                </tr>
+                <tr>
+                  <th scope="row">CTA / MRA</th>
+                  <td data-label="敏感度"><strong>&gt;95%</strong></td>
+                  <td data-label="特異度">極高</td>
+                  <td data-label="核心角色">緊急偵測 LVO 篩選 EVT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="banner coral">
+            <span class="blabel">🚨 值班鐵律：</span>
+            NCCT 排除出血後，若符合 ≤4.5h IVT 條件應<strong>立刻給藥</strong>；<strong>絕不可為了等 CTA 或 CTP 而延誤溶栓時間！</strong>（≤6h LVO 也不需常規做灌流掃描）。
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>原圖出處：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Fig. 1B｜<a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a></span>
+      <span class="pnum">04 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 05: INPATIENT FLOWCHART & WORKUP ==================== -->
+  <section class="slide" data-title="2026 住院急性中風治療流程與檢驗策略"
+    data-notes="【PGY】學長，遇到急診啟動 Code Stroke 時現場超混亂，我有沒有一張總流程圖可以照著跑，順便確認要開哪些常規跟特殊抽血？
+【主治】這張 JAMA 原圖 2 就是最完整的住院決策樹。進場四件事：穩住 ABC、啟動中風團隊、立刻測血糖、確認最後正常時間與 NIHSS。醫院品質指標記好兩個數字：Door-to-needle 60 分鐘內至少達成 85%，Door-to-device 90 分鐘內、轉診病人 60 分鐘內至少達成 50%。抽血除了常規的血糖、血球、生化、糖化血色素、血脂、心肌旋轉蛋白與育齡驗孕外，如果病人最近有吃新型抗凝血劑 DOAC，務必要看能不能做 anti-Xa 或 dilute thrombin time，才不會誤打溶栓出大事。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge">02 臨床流程</span>
+      <h2 class="s-title">2026 急性缺血性中風完整決策樹、時間指標與檢驗清單（Fig. 2）</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <figure class="fig-card" style="flex: 1.25;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Albers 2026 JAMA Figure 2 住院急性缺血性中風治療完整流程圖">
+            <img src="assets/figures/albers2026-fig2.png" alt="Albers & Heit 2026 JAMA Figure 2：住院急性缺血性中風靜脈溶栓與機械取栓完整臨床決策流程圖">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 2）：</strong>急性缺血性中風 IVT／EVT 完整決策樹。註：大核心梗塞定義為 ASPECTS 3–5 或梗塞核心 70–150 mL。Albers &amp; Heit, <em>JAMA</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="col" style="flex: 0.95;">
+          <div class="card navy">
+            <h3>2026 AHA/ASA 醫院品質時間指標</h3>
+            <ul class="bullets dense">
+              <li><strong>Door-to-Needle（到院至 IVT）：≤60 分鐘</strong>（至少 ≥85% 合格病人達成）。</li>
+              <li><strong>Door-to-Device（到院至 EVT）：≤90 分鐘</strong>；院際轉診病人 <strong>≤60 分鐘</strong>（≥50% 達成）。</li>
+              <li><strong>轉診原則：</strong>無取栓資源醫院應即早遠距會診與 <em>Drip-and-Ship</em>（先給 IVT 再轉送）。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>所有病人常規檢驗（勿因等報告延誤 IVT，血糖除外）</h3>
+            <p><strong>血糖（IVT 前必測）</strong>、CBC 含血小板、基礎代謝生化（BMP）、HbA1c、血脂、<strong>Troponin</strong>（排除合併心肌損傷）、育齡婦女驗孕；加上 ECG 與心律監測。</p>
+          </div>
+
+          <div class="card purple" style="flex: 1;">
+            <h3>情境導向進階檢驗（Table 3 精要）</h3>
+            <ul class="bullets dense">
+              <li><strong>疑似／不確定 DOAC 服藥：</strong>藥物專一性 anti-Xa（apixaban / rivaroxaban）；TT / dilute TT / ECT（dabigatran）。</li>
+              <li><strong>年輕隱源性／血栓病史：</strong>抗磷脂抗體（LA、aCL、anti-β₂GPI）；遺傳性血栓傾向（Factor V Leiden、Protein C/S、AT III）。</li>
+              <li><strong>其他線索：</strong>血管炎（ANA/ANCA/CRP/ESR）、毒物尿篩、血培養 2 套（心內膜炎）、D-dimer（惡性腫瘤）、血紅素電泳。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>原圖與表格出處：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Fig. 2 &amp; Table 3｜<a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a></span>
+      <span class="pnum">05 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 06: IVT <= 4.5H & TENECTEPLASE ==================== -->
+  <section class="slide" data-title="靜脈溶栓（≤4.5h）：Tenecteplase vs Alteplase 與安全紅線"
+    data-notes="【PGY】學長，2026 指引說 Tenecteplase 幾乎要取代 Alteplase 變成主流了，這兩個藥在劑量跟臨床表現上有什麼差？還有溶栓前有哪些絕對不能忘的安全紅線？
+【主治】Tenecteplase 最大優勢就是 0.25 毫克每公斤、上限 25 毫克，只要 5 到 10 秒單次靜脈推注就完成，不用像 Alteplase 還得吊一小時點滴拖慢轉院或 MRI。而且看右邊 11 篇 RCT、超過七千人的統合分析森林圖，TNK 在極佳預後 mRS 0 到 1 還微幅勝出，風險比 1.05，顱內出血也沒增加。安全紅線請背熟：溶栓前血壓必須降到 185/110 以下，之後 24 小時壓在 180/105 以下；還有，判斷要不要打針看的是『是否失能』，不是只看 NIHSS 幾分！孤立性嚴重失語症就算只有 3 分還是要打。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge">02 靜脈溶栓 IVT</span>
+      <h2 class="s-title">4.5 小時內靜脈溶栓：Tenecteplase 實證優勢與 PGY 必背安全紅線</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.02;">
+          <div class="card">
+            <h3>Tenecteplase vs Alteplase（2026 AHA/ASA 第一線）</h3>
+            <ul class="bullets dense">
+              <li><strong>Tenecteplase（TNK）：0.25 mg/kg（上限 25 mg）</strong>，單次 <strong>5–10 秒 IV 推注</strong>。對纖維蛋白選擇性更高、抗 PAI-1 失活更強，免去 1 小時點滴延誤轉院或 MRI（美國多數中心首選）。</li>
+              <li><strong>Alteplase（tPA）：0.9 mg/kg（上限 90 mg）</strong>，10% bolus ＋ 90% 滴注 60 分鐘。</li>
+              <li><strong>≤4.5h 淨效益（9 RCTs, n=6,756）：</strong>mRS 0–1 為 <strong>33.8% vs 28.7%</strong>（≤3h 為 32.9% vs 23.1%，OR 1.75；延遲趨勢 P=.02）。每治 100 人增加 <strong>~10 位極佳預後（NNT ≈ 10）</strong>，代價為 <strong>+2–3 例 sICH（NNH ≈ 33–50）</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="card coral">
+            <h3>絕對禁忌症與血壓硬門檻（考題與值班必背！）</h3>
+            <ul class="bullets dense">
+              <li><strong>血壓門檻：</strong>IVT 前 <strong>&lt;185/110 mmHg</strong>；給藥後 24 小時維持 <strong>&lt;180/105 mmHg</strong>（且 24h 內禁抗血栓藥）。</li>
+              <li><strong>影像與出血禁忌：</strong>顱內出血、活動性內出血、CT 顯示 <strong>&gt;1/3 MCA 既成低密度梗塞</strong>、高風險顱內病灶（惡性腫瘤、AVM）。</li>
+              <li><strong>病史與凝血禁忌：</strong>3 個月內重大頭傷／出血性中風／顱內或脊髓手術；<strong>Plt &lt;100,000/mm³</strong>、<strong>INR &gt;1.7</strong>、肝素致 aPTT 延長。</li>
+            </ul>
+          </div>
+
+          <div class="banner navy">
+            <span class="blabel">💡 臨床關鍵：失能性症狀 ≠ 高 NIHSS！</span>
+            單純嚴重失語症或偏盲雖 NIHSS 低，仍影響日常工作 → <strong>應予 IVT</strong>；反之輕微非失能症狀（如孤立感覺異常）≤4.5h <strong>不建議 IVT</strong>，改給抗血小板藥。
+          </div>
+        </div>
+
+        <figure class="fig-card" style="flex: 1.15;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Palaiodimou 2024 Neurology 11 篇隨機對照試驗 Tenecteplase 對比 Alteplase 森林圖">
+            <img src="assets/figures/palaiodimou2024-fig3.png" alt="Palaiodimou et al. 2024 Neurology Figure 3：11 項隨機對照試驗（n=7,401）比較 4.5 小時內 Tenecteplase 與 Alteplase 達 90 天 mRS 0-1 之統合分析森林圖，RR 1.05 (95% CI 1.01-1.10, P=.012, I²=0%)">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 3）：</strong>≤4.5h TNK vs Alteplase 統合分析（11 RCTs, n=7,401）：90 天 mRS 0–1 <strong>RR 1.05（95% CI 1.01–1.10，P=.012，I²=0%）</strong>；同篇 Fig. 4 證實 sICH 無顯著差異（RR 1.12，P=.456）。Palaiodimou et al., <em>Neurology</em> 2024。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers &amp; Heit (2026) <em>JAMA</em>｜原圖：Palaiodimou et al. (2024) <em>Neurology</em>, Fig. 3｜<a href="https://doi.org/10.1212/WNL.0000000000209903" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000209903</a> · PMID 39413337</span>
+      <span class="pnum">06 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 07: EXTENDED-WINDOW IVT (4.5-24H) ==================== -->
+  <section class="slide" data-title="延伸時間窗 IVT（醒後中風、4.5–9h 與 9–24h）"
+    data-notes="【PGY】那如果是早上起床才發現手腳無力的醒後中風，或者已經超過 4.5 小時，我們還可以打溶栓針嗎？
+【主治】可以，但有一個絕對前提：必須有進階影像證實還有『可挽救的半影區』！發病時間不明時，WAKE-UP 試驗證實若 MRI 有 DWI-FLAIR 不匹配，mRS 0 到 1 可從 41.8% 提升到 53.3%；4.5 到 9 小時則看 EXTEND 試驗，用自動化灌流不匹配篩選一樣有效。至於 9 到 24 小時，看右邊 Stroke 2026 的統合分析森林圖最傳神：在無法做取栓的族群，例如 TRACE-III，打 TNK 明顯有效，OR 1.46；但如果本來就馬上要做取栓的族群，額外效益就有限。最後紅框警訊一定要刻在腦海裡：超過 4.5 小時如果灌流影像顯示已經沒有半影區卻硬打溶栓，死亡率會從 4% 暴增到 17%！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge">02 延伸溶栓</span>
+      <h2 class="s-title">超時間窗 IVT（醒後、4.5–9h 與 9–24h）：精準影像篩選與致命警訊</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.02;">
+          <div class="card navy">
+            <h3>醒後中風 / 時間不明：WAKE-UP（n=503）</h3>
+            <ul class="bullets dense">
+              <li><strong>篩選標準：</strong>MRI 呈 <strong>DWI 陽性但 FLAIR 尚未高訊號（DWI-FLAIR mismatch）</strong>（提示發病常 &lt;4.5h）。</li>
+              <li><strong>結果：</strong>Alteplase vs 安慰劑 90 天 mRS 0–1 為 <strong>53.3% vs 41.8%</strong>（OR 1.61, 95% CI 1.09–2.36）；sICH 2.0% vs 0.4%。限制：急診快速 MRI 可近性。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>4.5–9 小時灌流導向：EXTEND（n=225）與 3 試驗彙整</h3>
+            <ul class="bullets dense">
+              <li><strong>自動化灌流不匹配（CTP/MRP）：</strong>EXTEND 顯示 mRS 0–1 為 <strong>35.4% vs 29.5%</strong>（aRR 1.44）；彙整 EXTEND/ECASS-4/EPITHET（n=414）為 <strong>36% vs 26%（P=.01）</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="card purple">
+            <h3>4.5–24 小時超延伸窗（中國 RCTs：TNK）</h3>
+            <ul class="bullets dense">
+              <li><strong>TRACE-III（n=516，LVO 無法取得 EVT）：</strong>TNK vs 標準治療 mRS 0–1 為 <strong>33.0% vs 24.2%</strong>（RR 1.37）；sICH <strong>3.0% vs 0.8%</strong>。</li>
+              <li><strong>OPTION（n=284，非 LVO：M2–M4/ACA/PCA）：</strong>TNK mRS 0–1 為 <strong>43.6% vs 34.2%</strong>（RR 1.28）；sICH <strong>2.8% vs 0%</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="banner coral">
+            <span class="blabel">☠️ 必背致命警訊（無半影區切勿盲打）：</span>
+            發病 &gt;4.5 小時若灌流影像顯示<strong>無可挽救組織</strong>卻給 alteplase，<strong>死亡率暴增至 17%（對照組僅 4%）</strong>！沒有影像不匹配證據，絕不超時溶栓。
+          </div>
+        </div>
+
+        <figure class="fig-card" style="flex: 1.08;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Wang 2026 Stroke Figure 4 4.5 至 24 小時 Tenecteplase 依有無 EVT 分層之統合分析森林圖">
+            <img src="assets/figures/wang2026-fig4.png" alt="Wang et al. Stroke 2026 Figure 4：4.5 至 24 小時 Tenecteplase 統合分析森林圖（A：mRS 0-1；B：mRS 0-2），依 non-EVT（TRACE-III、ROSE-TNK）與 EVT-Permitted（TIMELESS、CHABLIS-T II）分層">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 4，Open Access CC-BY）：</strong>4.5–24h TNK 統合分析（N=1,275）：整體 mRS 0–1 OR 1.34（P=.02），其中<strong>無 EVT 資源族群（TRACE-III + ROSE-TNK）顯著獲益（OR 1.46；mRS 0–2 OR 1.50）</strong>，而可立即取栓族群（TIMELESS + CHABLIS-T II）未達顯著。Wang et al., <em>Stroke</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers &amp; Heit (2026) <em>JAMA</em>｜原圖：Wang et al. (2026) <em>Stroke</em> 57:50–62, Fig. 4（CC-BY）｜<a href="https://doi.org/10.1161/STROKEAHA.125.053256" target="_blank" rel="noopener">DOI: 10.1161/STROKEAHA.125.053256</a> · PMID 41078125</span>
+      <span class="pnum">07 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 08: EVT EXPANSION & LARGE CORE ==================== -->
+  <section class="slide" data-title="血管內取栓術（EVT）：0–24h 擴張、橋接規則與大核心實證"
+    data-notes="【PGY】學長，機械取栓這幾年好像越放越寬，甚至以前 ASPECTS 只有 3 到 5 分的大範圍梗塞現在也能取栓！那如果病人在 4.5 小時內、又要做取栓，我們要先打 IVT 還是直接跳過去取栓？
+【主治】這個問題每次口試必考！2026 AHA/ASA 指引非常明確：4.5 小時內沒有禁忌症的大血管阻塞，一律先打 IVT 再接續取栓，不可跳過！因為包括最新用 TNK 的 BRIDGE-TNK 等多項試驗都證實橋接仍有額外效益。至於取栓的威力有多大？看這張總表：0 到 6 小時 NNT 只要 5，6 到 24 小時經影像篩選 NNT 甚至只要 4，而且不會增加腦出血。而大核心 ASPECTS 3 到 5 分的 ATLAS 統合分析證實能把 90 天死亡率從 37.3% 降到 31.1%，但一定要先跟家屬做好預期管理：中位數 mRS 是從 5 分變 4 分，多數病人仍會失能，不是完全康復喔。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge navy">03 血管內取栓 EVT</span>
+      <h2 class="s-title">EVT 適應症全擴張：0–6h、6–24h、橋接原則與大核心梗塞（ASPECTS 3–5）</h2>
+    </header>
+    <div class="s-main">
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="klabel">前循環 ≤6h（HERMES）</span>
+          <span class="kval teal">46% vs 27%</span>
+          <span class="ksub">mRS 0–2｜acOR 2.49｜<strong>NNT ≈ 5</strong>｜sICH 無差</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">前循環 6–24h（AURORA）</span>
+          <span class="kval teal">45.9% vs 19.3%</span>
+          <span class="ksub">mRS 0–2｜acOR 2.42｜<strong>NNT ≈ 4</strong>｜≥80歲同獲益</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">大核心 ≤24h（ATLAS）</span>
+          <span class="kval">死亡 31.1 vs 37.3%</span>
+          <span class="ksub">agOR 1.63｜<strong>NNT ≈ 16（降死）</strong>｜中位 mRS 4 vs 5</span>
+        </div>
+        <div class="kpi">
+          <span class="klabel">≤4.5h LVO 橋接鐵律</span>
+          <span class="kval coral">先 IVT 再 EVT</span>
+          <span class="ksub">2026 Class 1：僅有 IVT 禁忌才單獨直接取栓</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="t2-cap" class="table-wrapper">
+        <table class="spacious">
+          <caption id="t2-cap">表 2：血管內取栓術（EVT）四大核心實證族群與 2026 AHA/ASA 指引比較</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 17%;">臨床族群</th>
+              <th scope="col" style="width: 18%;">代表統合分析 / RCT</th>
+              <th scope="col" style="width: 22%;">影像與臨床篩選條件</th>
+              <th scope="col" style="width: 23%;">主要療效（90 天）</th>
+              <th scope="col" style="width: 20%;">安全性與臨床意涵</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">前循環早窗<br>（0–6 小時）</th>
+              <td data-label="代表研究"><strong>HERMES IPD</strong><br>（5 RCTs, N=1,287）</td>
+              <td data-label="篩選條件">近端 LVO（ICA / M1 MCA）、小至中核心；<strong>無須常規 CTP</strong></td>
+              <td data-label="主要療效">mRS 0–2：<strong>46% vs 27%</strong><br>acOR 2.49（1.76–3.53）</td>
+              <td data-label="安全性">sICH <strong>4.4% vs 4.3%</strong>（無差異）；效應量最強的介入。</td>
+            </tr>
+            <tr>
+              <th scope="row">前循環延伸窗<br>（6–24 小時）</th>
+              <td data-label="代表研究"><strong>AURORA IPD</strong><br>（6 RCTs, n=505）</td>
+              <td data-label="篩選條件">前循環 LVO + CTP/MRP 顯示小核心與顯著可挽救半影區</td>
+              <td data-label="主要療效">mRS 0–2：<strong>45.9% vs 19.3%</strong><br>acOR 2.42（P&lt;.001）</td>
+              <td data-label="安全性">跨年齡（含 ≥80 歲）、性別、NIHSS ≥18 與 12–24h 皆一致獲益。</td>
+            </tr>
+            <tr>
+              <th scope="row">大核心梗塞<br>（≤24 小時）</th>
+              <td data-label="代表研究"><strong>ATLAS IPD</strong><br>（6 RCTs, n=1,886）</td>
+              <td data-label="篩選條件">前循環 LVO + <strong>ASPECTS 3–5</strong> 或核心體積 <strong>70–150 mL</strong></td>
+              <td data-label="主要療效">mRS shift agOR <strong>1.63</strong><br>死亡率 <strong>31.1% vs 37.3%</strong>（aRR 0.82）</td>
+              <td data-label="安全性">sICH <strong>1.1% vs 1.0%</strong>；但多仍失能（中位 mRS <strong>4 vs 5</strong>）。</td>
+            </tr>
+            <tr>
+              <th scope="row">基底動脈阻塞<br>（≤24 小時）</th>
+              <td data-label="代表研究"><strong>ATTENTION</strong>（≤12h）<br><strong>BAOCHE</strong>（6–24h）</td>
+              <td data-label="篩選條件">BAO + <strong>NIHSS ≥10</strong> + <strong>pc-ASPECTS ≥6</strong> + 病前功能良好</td>
+              <td data-label="主要療效">mRS 0–3：<strong>46% vs 23%</strong>（RR 2.06）<br>與 <strong>46% vs 24%</strong>（aRR 1.81）</td>
+              <td data-label="安全性">ATTENTION sICH 5% vs 0%；2026 指引列 <strong>Class 1 強烈建議</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="banner amber">
+        <span class="blabel">🗣️ PGY 家屬溝通必備（Goal of Care）：</span>
+        大核心梗塞（ASPECTS 3–5）已不再自動排除取栓（器械為支架取栓器 Stent retriever 與抽吸導管 Aspiration catheter），但術前務必誠實說明：<strong>取栓主要價值是「救命、減少臥床（mRS 5–6 → 4）」，多數病人 90 天後仍無法獨立行走與自理</strong>，應尊重病人價值觀與基線功能共同決策。
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Table 2（HERMES、AURORA、ATLAS、BRIDGE-TNK、ATTENTION、BAOCHE）｜<a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a></span>
+      <span class="pnum">08 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 09: BASILAR ARTERY OCCLUSION ==================== -->
+  <section class="slide" data-title="基底動脈阻塞（BAO）取栓與 2026 晚窗橋接實證"
+    data-notes="【PGY】學長，基底動脈阻塞聽起來死亡率超高，急診什麼時候應該高度懷疑？如果超過 4.5 小時才來、準備要做基底動脈取栓，那還要先打 Tenecteplase 橋接嗎？
+【主治】非常好的問題！基底動脈阻塞表現常常不典型，可能是眩暈加構音障礙、眼肌麻痺或漸進式意識昏迷，一定要高度警覺。只要 24 小時內、NIHSS 大於等於 10 分、pc-ASPECTS 大於等於 6 分，2026 指引強烈建議做 EVT，因為 ATTENTION 跟 BAOCHE 都把獨立行走率 mRS 0 到 3 翻倍到 46%。但針對 4.5 到 24 小時的晚窗橋接，看上面 2026 JAMA 的 ATTENTION-LATE 試驗長條圖：雖然術前再通率高了一點，但 90 天功能獨立兩組都是 30% 左右、完全沒差別，死亡率高達四成！這提醒我們，晚窗基底動脈阻塞的關鍵是『火速送上導管室取栓』，而不是靠晚窗溶栓。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge coral">03 後循環急症</span>
+      <h2 class="s-title">基底動脈阻塞（BAO）：24 小時取栓適應症與 2026 ATTENTION-LATE 啟示</h2>
+    </header>
+    <div class="s-main">
+      <figure class="fig-card" style="flex: 0.92;">
+        <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Li 2026 JAMA ATTENTION-LATE Figure 2 基底動脈阻塞 4.5 至 24 小時 TNK 橋接取栓對比單獨取栓之 90 天 mRS 分佈圖">
+          <img src="assets/figures/li2026-fig2.png" alt="Li et al. JAMA 2026 ATTENTION-LATE Figure 2：4.5 至 24 小時基底動脈阻塞接受 Tenecteplase 加 EVT（n=165）對比單獨 EVT（n=164）之 90 天 mRS 堆疊長條圖，mRS 0-2 分別為 30.3% vs 30.5%，死亡率 40.0% vs 42.7%">
+        </button>
+        <figcaption class="fig-cap">
+          <span class="fig-cap-text"><strong>論文原圖（Fig. 2）：</strong>ATTENTION-LATE（<em>JAMA</em> 2026, n=329）：4.5–24h 基底動脈阻塞直接就診取栓中心者，術前加給 TNK vs 單獨 EVT 之 90 天 mRS 分佈（mRS 0–2：30.3% vs 30.5%，aRR 0.92；mRS 6 死亡率仍高達 40.0% vs 42.7%）。</span>
+          <span class="fig-cap-zoom">🔍 點圖放大</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid-2" style="flex: 1.05;">
+        <div class="card navy">
+          <h3>2026 AHA/ASA Class 1：誰該做基底動脈取栓？</h3>
+          <ul class="bullets dense">
+            <li><strong>時間窗：</strong>最後正常時間（LKW）<strong>≤24 小時</strong>。</li>
+            <li><strong>臨床與影像門檻：</strong>病前功能良好、中重度缺損（<strong>NIHSS ≥10</strong>）、後循環無大片早期壞死（<strong>pc-ASPECTS ≥6</strong>）。</li>
+            <li><strong>兩大奠基 RCT（中國族群，對台灣具高外推性）：</strong>
+              <br>• <strong>ATTENTION（≤12h, n=340）：</strong>mRS 0–3 為 <strong>46% vs 23%</strong>（RR 2.06）；sICH 5% vs 0%。
+              <br>• <strong>BAOCHE（6–24h, n=217）：</strong>mRS 0–3 為 <strong>46% vs 24%</strong>（aRR 1.81）；死亡率 31% vs 42%。</li>
+          </ul>
+        </div>
+
+        <div class="card coral">
+          <h3>PGY 急診判讀要點與晚窗橋接迷思</h3>
+          <ul class="bullets dense">
+            <li><strong>高死亡率警訊：</strong>即便現代血管再通率高達 95%（ATTENTION-LATE），BAO 90 天死亡率仍達 <strong>~40%</strong>，早辨識比一切都重要！</li>
+            <li><strong>早窗 vs 晚窗橋接不同：</strong>≤4.5h 無禁忌者依指引仍先給 IVT；但 <strong>4.5–24h 直達取栓中心之 BAO</strong>，ATTENTION-LATE 顯示術前加給 TNK 雖增術前再通（5.4% vs 1.2%），卻<strong>未改善 90 天預後</strong>。</li>
+            <li><strong>別把腦幹缺血當成良性頭暈：</strong>突發眩暈合併任何腦幹徵象（複視、構音／吞嚥困難、交叉性無力、嗜睡）→ 立刻安排 CTA！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers &amp; Heit (2026) <em>JAMA</em>｜原圖：Li R et al. (2026) <em>JAMA</em> (ATTENTION-LATE), Fig. 2｜<a href="https://doi.org/10.1001/jama.2026.15496" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.15496</a> · PMID 42776543</span>
+      <span class="pnum">09 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 10: FRONTIER CONTROVERSIES & EBM ==================== -->
+  <section class="slide" data-title="前沿爭議：取栓後動脈內給藥 vs 中遠端血管阻塞（MeVO）"
+    data-notes="【PGY】學長，我在看期刊時常看到『取栓打通後再從動脈打一點溶栓藥』，還有『更細的 M2、M3 中遠端血管也拿來取栓』，這兩個在 2026 年算是標準治療了嗎？
+【主治】這兩題正好是 2026 指引劃下的明確紅線：目前都『不常規建議』！先看取栓後輔助動脈內溶栓，右邊 ANGEL-TNK 一年追蹤圖確實很漂亮，mRS 0 到 1 維持 45.8% 對比 28.1%，CHOICE 跟 PEARL 也偏正向；但 POST-UK、POST-TNK 跟 ATTENTION-IA 卻都是中性結果，異質性太高。至於中遠端血管 MeVO，血管細又彎，三大試驗都沒效，DISCOUNT 甚至因為腦出血飆到 11% 對 3% 而提前終止！順帶做個 EBM 評讀提醒：這篇 JAMA 綜述的兩位作者跟灌流軟體和取栓醫材廠都有利益衝突，我們讀文獻時要保持客觀判讀的眼光。">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge purple">03 前沿與邊界</span>
+      <h2 class="s-title">2026 指引「不常規建議」兩大爭議：動脈內輔助給藥與 MeVO 取栓</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.06; justify-content: space-between;">
+          <div tabindex="0" role="region" aria-labelledby="t3-cap" class="table-wrapper">
+            <table class="spacious">
+              <caption id="t3-cap">表 3：兩大前沿再灌流議題之矛盾試驗整理（Albers &amp; Heit, JAMA 2026）</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 19%;">爭議領域</th>
+                  <th scope="col" style="width: 32%;">正向訊號試驗</th>
+                  <th scope="col" style="width: 31%;">中性／有害試驗</th>
+                  <th scope="col" style="width: 18%;">2026 指引定位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">取栓成功後<br>輔助動脈內給藥<br>（IA 溶栓 / IIb/IIIa）</th>
+                  <td data-label="正向訊號">• <strong>CHOICE / CHOICE-2</strong>（IA alteplase：59% vs 40.4%；58% vs 43%）<br>• <strong>ANGEL-TNK</strong>（40.5% vs 26.4%；1 年 45.8% vs 28.1%）<br>• <strong>PEARL</strong>（44.8% vs 30.2%）<br>• <strong>ATTRACTION</strong>（IA tirofiban：mRS 0–2 49% vs 43%, aRR 1.15）</td>
+                  <td data-label="中性／有害">• <strong>POST-UK</strong>（IA urokinase）<br>• <strong>POST-TNK</strong>（IA tenecteplase）<br>• <strong>ATTENTION-IA</strong>（後循環）<br>三項大型試驗皆未顯著改善 mRS 0–1；藥物與再通標準異質性高。</td>
+                  <td data-label="指引定位"><strong>不常規建議</strong><br>（證據不一致，需更多統一標準 RCT）</td>
+                </tr>
+                <tr>
+                  <th scope="row">中／遠端血管阻塞<br>（MeVO / DMVO，<br>優勢 M2 除外）</th>
+                  <td data-label="正向訊號">• <strong>2026 NEJM 試驗（Hu et al., n=563）</strong>：嚴選 <strong>NIHSS ≥6 且具可挽救組織</strong>者，mRS 0–2 為 <strong>58.6% vs 46.6%</strong>（aRR 1.24）。</td>
+                  <td data-label="中性／有害">• <strong>DISTAL</strong>、<strong>ESCAPE-MeVO</strong>：無功能獲益。<br>• <strong>DISCOUNT</strong>：期中分析<strong>提前終止</strong>，EVT 組 <strong>sICH 高達 11% vs 3%</strong>（P=.008）！</td>
+                  <td data-label="指引定位"><strong>不常規建議</strong><br>（細小曲折血管穿孔出血風險高）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="banner amber">
+            <span class="blabel">🔎 PGY Journal Club 評讀視角（COI 與方法學限制）：</span>
+            Albers &amp; Heit (2026) 屬敘述性綜述（僅檢索 MEDLINE、未做正式偏差風險評分），且兩位作者皆與自動化灌流軟體商 <strong>iSchemaView</strong>（Albers 持股）及取栓醫材廠 <strong>MicroVention</strong> 具財務利益衝突；臨床閱讀時應留意其偏重「灌流篩選與擴大取栓」之視角。
+          </div>
+        </div>
+
+        <figure class="fig-card" style="flex: 0.96;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Tong 2026 JAMA ANGEL-TNK 1 年追蹤 90 天至 1 年 mRS 分佈與 Sankey 轉換圖">
+            <img src="assets/figures/tong2026-fig.png" alt="Tong et al. JAMA 2026 ANGEL-TNK 1-Year Figure：取栓成功後動脈內 Tenecteplase 對比標準治療於 90 天與 1 年之 mRS 分佈長條圖及個體 Sankey 轉換圖">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Figure A–C）：</strong>ANGEL-TNK 1 年追蹤（n=241）：輔助 IA TNK 於 1 年維持較高 mRS 0–1（<strong>45.8% vs 28.1%</strong>，RR 1.55，P=.03），但 1 年死亡率無差異（32.5% vs 33.1%）。Tong et al., <em>JAMA</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers &amp; Heit (2026) <em>JAMA</em>｜原圖：Tong X et al. (2026) <em>JAMA</em> (ANGEL-TNK 1-Year), Fig.｜<a href="https://doi.org/10.1001/jama.2026.17558" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.17558</a> · PMID 42804200</span>
+      <span class="pnum">10 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 11: NON-REPERFUSION, DAPT, AF & TAIWAN ==================== -->
+  <section class="slide" data-title="非再灌流照護、輕微中風 DAPT、AF 抗凝血與台灣實作"
+    data-notes="【PGY】那如果病人症狀很輕微不符合溶栓，或者超過時間窗也沒有大血管阻塞，我們病房接手後最關鍵的藥物跟病因追蹤要怎麼開？
+【主治】這個佔了日常神經內科病房的大宗！對於輕微非心因性中風 NIHSS 小於等於 3 分，或是高風險短暫性腦缺血 ABCD2 大於等於 4 分，發病 24 小時內就要啟動 21 天雙重抗血小板治療，也就是 Aspirin 加上 Clopidogrel 負荷劑量 300 或 600 毫克、之後每天 75 毫克，滿 21 天改回單藥；每治療一千人能減少 19 例早期復發，只增加 2 例顱外出血。右邊 Neurology 2026 的曲線圖也提醒我們，同時併用強效 Statin 要留意出血平衡。若查到心房顫動，首選口服抗凝血劑可減半復發，但不要常規疊加抗血小板藥。在台灣實作上，健保已開放 24 小時內取栓給付，但 TNK 仍多屬適應症外或看院內藥委會規定，值班前要先確認自己醫院的溶栓標準藥品！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge">04 病房與預防</span>
+      <h2 class="s-title">非再灌流處置：21 天 DAPT、心房顫動抗凝血與台灣臨床實作</h2>
+    </header>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.15;">
+          <div class="card navy">
+            <h3>輕微非心因性中風 / 高風險 TIA：21 天短程 DAPT</h3>
+            <ul class="bullets dense">
+              <li><strong>適用條件：</strong>不適用 IVT/EVT，且 <strong>NIHSS ≤3</strong> 或 <strong>高風險 TIA（ABCD² ≥4）</strong>。</li>
+              <li><strong>處方（≤24h 啟動）：</strong><strong>Aspirin 75–100 mg/日 ＋ Clopidogrel（負荷劑量 300 或 600 mg → 75 mg/日）持續 21 天</strong>，之後轉單一抗血小板藥。</li>
+              <li><strong>效益 vs 風險（Hao et al. BMJ 統合分析）：</strong>每治療 1,000 人減少 <strong>19 例早期復發中風（NNT ≈ 53）</strong>，代價為增加 <strong>2 例中重度顱外出血（NNH ≈ 500）</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>心房顫動（AF）與隱源性中風病因追蹤</h3>
+            <ul class="bullets dense">
+              <li><strong>AF 次級預防：</strong>口服抗凝血劑（DOACs 如 apixaban/rivaroxaban 或 warfarin）降低 <strong>50% 復發中風</strong>與 <strong>30% 所有血管事件</strong>；<strong>不常規併用抗血小板藥</strong>（出血風險增）。</li>
+              <li><strong>心源性檢查路徑：</strong>ECG + 住院心律監測 → 隱源性建議門診 <strong>2 週心律貼片／記錄器</strong>（高懷疑度用植入式 ILR）；TTE 為首選，若影像不佳、疑心內膜炎／左心耳血栓或 <strong>≤60 歲評估 PFO 封堵</strong>，則安排 TEE。</li>
+            </ul>
+          </div>
+
+          <div class="card amber" style="flex: 1;">
+            <h3>🇹🇼 台灣急診與病房實作對照（健保與資源現況）</h3>
+            <ul class="bullets dense">
+              <li><strong>健保機械取栓：</strong>已放寬給付時間窗至 <strong>24 小時</strong>（含符合規範之後循環與部分大核心條件），且台灣 ICAD 比例高，中國 RCTs（TRACE-III、ATTENTION、BAOCHE）具高度參考價值。</li>
+              <li><strong>溶栓藥與影像瓶頸：</strong>Tenecteplase 用於 AIS 在台灣多仍屬 <strong>off-label 或依院內藥委會規定</strong>（實務仍多用 alteplase）；非所有區域醫院皆備 24h 自動 CTP 軟體，跨院轉診流程至關重要。</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="fig-card" style="flex: 0.85;">
+          <button type="button" class="fig-btn" onclick="openLightbox(this)" aria-label="放大檢視 Pan 2026 Neurology Figure 1 輕微缺血性中風 DAPT 合併立即強效 Statin 之復發中風與中重度出血 Kaplan-Meier 曲線">
+            <img src="assets/figures/pan2026-fig1.png" alt="Pan et al. Neurology 2026 Figure 1：輕微缺血性中風四組對照（DAPT/Aspirin × 立即/延遲強效 Statin）90 天新發中風（HR 0.76, P=.03）與中重度出血（HR 2.44, P=.047）之 Kaplan-Meier 曲線">
+          </button>
+          <figcaption class="fig-cap">
+            <span class="fig-cap-text"><strong>論文原圖（Fig. 1）：</strong>輕微中風 2×2 試驗（N=6,100）：DAPT＋立即強效 Statin 降 90 天新發中風（<strong>HR 0.76</strong>，P=.03），但中重度出血略升（<strong>HR 2.44</strong>，1.1% vs 0.5%，P=.047），凸顯抗栓與出血平衡。Pan et al., <em>Neurology</em> 2026。</span>
+            <span class="fig-cap-zoom">🔍 點圖放大</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>出處：Albers &amp; Heit (2026) <em>JAMA</em>｜原圖：Pan Y et al. (2026) <em>Neurology</em> 107(2):e218128, Fig. 1｜<a href="https://doi.org/10.1212/WNL.0000000000218128" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000218128</a> · PMID 42348803</span>
+      <span class="pnum">11 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 12: INTERACTIVE DECISION SIMULATOR ==================== -->
+  <section class="slide" data-title="【互動演練】急性缺血性中風急診決策模擬器"
+    data-notes="【PGY】哇，資訊量很紮實！我可以實際操作一下不同發病時間跟影像條件，看看指引會怎麼建議嗎？
+【主治】當然！這一頁是專為 PGY 打造的急診決策模擬器。你可以拉動上方的發病時間滑桿，從半小時一路調到 24 小時，並勾選病人是否有失能症狀、血壓達標與否、大血管阻塞、灌流不匹配或是大核心 ASPECTS 3 到 5。你也可以直接點選四個值班經典預設案例，右側會即時告訴你 IVT、EVT 以及次級照護的實證判斷、NNT 與該跟家屬提醒的重點，現在就動手試試看吧！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge">04 互動演練</span>
+      <h2 class="s-title">急性缺血性中風急診決策模擬器（依據 2026 AHA/ASA × JAMA 綜述）</h2>
+    </header>
+    <div class="s-main">
+      <div class="sim-layout">
+        <div class="sim-panel">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">⚡ 一鍵載入 PGY 值班經典情境：</div>
+            <div class="preset-bar">
+              <button type="button" class="preset-btn active" onclick="loadPreset('aphasia', this)">案例 A：2h 孤立失語 (NIHSS 3)</button>
+              <button type="button" class="preset-btn" onclick="loadPreset('nomismatch', this)">案例 B：7.5h 醒後無半影區</button>
+              <button type="button" class="preset-btn" onclick="loadPreset('largecore', this)">案例 C：10h 大核心 ASPECTS 4</button>
+              <button type="button" class="preset-btn" onclick="loadPreset('basilar', this)">案例 D：14h 基底動脈阻塞</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <label for="onsetHours">距離最後已知正常時間（Last Known Well）</label>
+              <span class="slider-val" id="hoursDisplay">2.0 小時</span>
+            </div>
+            <input type="range" id="onsetHours" class="stroke-slider" min="0.5" max="24" step="0.5" value="2" aria-valuetext="2.0 小時">
+            <div class="slider-ticks">
+              <span>0.5h</span><span>4.5h (IVT窗)</span><span>6h (早EVT)</span><span>9h (EXTEND)</span><span>24h (晚窗)</span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <label class="sim-check"><input type="checkbox" id="chkDisabling" checked><span><strong>具失能性神經缺損</strong>（影響 ADL／工作，不論 NIHSS 高低）</span></label>
+            <label class="sim-check"><input type="checkbox" id="chkNoContra" checked><span><strong>無 IVT 絕對禁忌</strong>（NCCT 無出血／&le;1/3 MCA、血糖已排除低血糖）</span></label>
+            <label class="sim-check"><input type="checkbox" id="chkBpOk" checked><span><strong>血壓已達標 &lt;185/110 mmHg</strong>（可安全維持）</span></label>
+            <label class="sim-check"><input type="checkbox" id="chkMismatch"><span><strong>具可挽救半影區</strong>（CTP/MRP 灌流不匹配或 DWI-FLAIR 不匹配）</span></label>
+            <label class="sim-check"><input type="checkbox" id="chkEvtAvail" checked><span><strong>本院或轉診可取得機械取栓（EVT）</strong></span></label>
+            <label class="sim-check"><input type="checkbox" id="chkMinorDapt"><span><strong>非心因性輕微中風</strong>（NIHSS ≤3 或高風險 TIA ABCD² ≥4）</span></label>
+          </div>
+
+          <div class="sim-select-row">
+            <div class="sim-field">
+              <label for="selVessel">血管攝影（CTA / MRA）阻塞位置</label>
+              <select id="selVessel">
+                <option value="none">無大血管阻塞（Non-LVO）</option>
+                <option value="ant_lvo">前循環近端 LVO（ICA / M1 MCA）</option>
+                <option value="basilar">基底動脈阻塞（BAO，NIHSS ≥10 &amp; pc-ASPECTS ≥6）</option>
+                <option value="mevo">中／遠端血管阻塞（非優勢 M2 / M3 / M4）</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="selCore">梗塞核心大小（ASPECTS / CTP Core）</label>
+              <select id="selCore">
+                <option value="small">小至中核心（ASPECTS 6–10 或 &lt;70 mL）</option>
+                <option value="large">大核心梗塞（ASPECTS 3–5 或 70–150 mL）</option>
+                <option value="massive">超大既成梗塞（&gt;1/3 MCA 低密度／ASPECTS 0–2）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-panel" style="justify-content: space-between;">
+          <div style="font-size:13.5px; font-weight:800; color:var(--navy); border-bottom:1px solid var(--border); padding-bottom:6px;">
+            📋 即時實證處置建議（教學演練用，實際須依院內流程）
+          </div>
+
+          <div class="verdict-box go" id="verdictIvt">
+            <span class="verdict-tag">1. 靜脈血栓溶解（IVT）</span>
+            <div class="verdict-title" id="ivtTitle">—</div>
+            <div class="verdict-desc" id="ivtDesc">—</div>
+          </div>
+
+          <div class="verdict-box info" id="verdictEvt">
+            <span class="verdict-tag">2. 血管內取栓術（EVT）</span>
+            <div class="verdict-title" id="evtTitle">—</div>
+            <div class="verdict-desc" id="evtDesc">—</div>
+          </div>
+
+          <div class="verdict-box info" id="verdictCare">
+            <span class="verdict-tag">3. 後續照護、抗血栓與家屬溝通重點</span>
+            <div class="verdict-title" id="careTitle">—</div>
+            <div class="verdict-desc" id="careDesc">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>規則依據：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097, Fig. 2 &amp; Table 2｜僅供 PGY 臨床教學演練，非個別病人診療醫囑。</span>
+      <span class="pnum">12 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 13: PGY 3-QUESTION CLINICAL QUIZ ==================== -->
+  <section class="slide" data-title="【互動小測驗】PGY 值班 3 大高頻陷阱題"
+    data-notes="【PGY】學長，我剛玩完模擬器，現在來挑戰看看這三題 PGY 值班陷阱題，測試我到底有沒有真的吸收！
+【主治】好啊，這三題全都是實戰最容易翻車的真實考點：第一題考低 NIHSS 但具失能症狀的孤立失語；第二題考超過 4.5 小時卻沒有灌流不匹配的致命紅線；第三題考大核心梗塞在 4.5 小時內的橋接與家屬溝通。點選你覺得對的答案，下方會立刻跳出實證解析和論文數據！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge coral">04 值班隨堂考</span>
+      <h2 class="s-title">PGY 急診值班 3 大高頻陷阱題（點擊選項看即時實證解析）</h2>
+    </header>
+    <div class="s-main">
+      <div class="quiz-grid">
+        <!-- Q1 -->
+        <div class="q-card">
+          <span class="q-num">QUESTION 01 · 失能判斷陷阱</span>
+          <h3>62 歲退休教師發病 2.5 小時，突發嚴重表達性失語但四肢肌力正常（NIHSS = 3），血糖 112、BP 168/92、NCCT 正常。下一步？</h3>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">A. 因 NIHSS ≤3 屬輕微中風，直接給 21 天 DAPT 即可，不給 IVT。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, true)">B. 屬「失能性症狀」，應立即給予 IVT（TNK 0.25 或 Alteplase 0.9 mg/kg）。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">C. 先排急診 MRI 確認有 DWI 病灶，再決定是否溶栓。</button>
+          <div class="q-fb">
+            <strong>✅ 正解 B：</strong>2026 AHA/ASA 指引明確強調「是否給 IVT 看的是<strong>臨床缺損是否失能</strong>，而非單純 NIHSS 數字」。嚴重失語直接影響日常溝通與工作，≤4.5h 無禁忌應立刻給 IVT，切勿因等 MRI 延誤！
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card">
+          <span class="q-num">QUESTION 02 · 超時溶栓紅線</span>
+          <h3>74 歲醒後中風（LKW 8 小時），右側偏癱，CTA 為遠端 M3 阻塞（無 LVO），CTP 顯示梗塞核心已完全匹配、<strong>無可挽救半影區</strong>。該給 IVT 嗎？</h3>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">A. 仍在 4.5–9 小時 EXTEND 時間窗內，應嘗試給予 alteplase 挽救。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">B. 改做遠端 M3 機械取栓（MeVO EVT）最安全有效。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, true)">C. 不可給予 IVT（亦非常規 EVT 適應症），改行抗血小板與支持治療。</button>
+          <div class="q-fb">
+            <strong>✅ 正解 C：</strong>3 項延伸溶栓 RCT 彙整顯示，&gt;4.5h 若灌流影像顯示<strong>無可挽救半影區卻給 alteplase，死亡率暴增至 17% vs 4%</strong>！且遠端 M3 非優勢血管在 DISCOUNT 試驗中取栓 sICH 高達 11% vs 3%，指引皆不建議。
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card">
+          <span class="q-num">QUESTION 03 · 大核心橋接與溝通</span>
+          <h3>68 歲發病 3.5 小時，左 M1 阻塞，ASPECTS = 4（核心 95 mL，未達 &gt;1/3 既成低密度），BP 172/96、無出血禁忌。下列處置與說明何者正確？</h3>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">A. 大核心 ASPECTS 4 為取栓絕對禁忌，僅給 IVT 與降腦壓。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, false)">B. 跳過 IVT 直接取栓，並告知家屬術後多半可完全獨立走路。</button>
+          <button type="button" class="q-opt" onclick="answerQuiz(this, true)">C. 符合橋接條件（先 IVT 再考慮 EVT），並誠實告知取栓可降死亡率，但中位 90 天 mRS 仍為 4。</button>
+          <div class="q-fb">
+            <strong>✅ 正解 C：</strong>≤4.5h LVO 無禁忌應先橋接 IVT；ATLAS（6 RCTs, n=1,886）證實 ASPECTS 3–5 取栓可降死亡率（31.1% vs 37.3%, NNT≈16）且不增 sICH（1.1% vs 1.0%），但須做預期管理：中位 90 天 mRS 僅從 <strong>5 → 4</strong>（多仍遺留中重度失能）。
+          </div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <span class="blabel">🏆 隨堂驗收提示：</span>
+        答完三題後，試著蓋住解析，用 30 秒口述給同組 PGY 聽：① 血壓兩個門檻（&lt;185/110；&lt;180/105）、② DAPT 兩個門檻（NIHSS ≤3 或 ABCD² ≥4，用 21 天）、③ 大核心與基底動脈門檻（ASPECTS 3–5；NIHSS ≥10 &amp; pc-ASPECTS ≥6）。
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>題庫實證來源：Albers GW, Heit JJ (2026) <em>JAMA</em> 336(22):2086–2097（EXTEND 彙整、ATLAS、DISCOUNT、2026 AHA/ASA 指引）</span>
+      <span class="pnum">13 / 14</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 14: SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結：PGY 4 句值班口訣與完整參考文獻"
+    data-notes="【PGY】今天這 14 頁讓我對急性中風的判斷清晰超級多！最後幫我收斂四句值班前默念的口訣好嗎？
+【主治】沒問題，帶走這四句就夠你在急診穩住陣腳：第一，組織窗取代純時間窗，有半影區才有延伸治療，沒半影區超時溶栓反增死亡；第二，失能決定溶栓、不是只看 NIHSS，血糖必測、血壓守死 185/110 與 180/105；第三，4.5 小時內 LVO 一律橋接先溶後取，大核心跟基底動脈都能取栓，但一定要談清楚預後期待；第四，輕微非失能給 21 天 DAPT，中遠端血管跟取栓後動脈內溶栓目前不常規。祝你神經科急診班順利，遇到困難隨時呼叫學長！">
+    <div class="s-topbar"></div>
+    <header class="s-header">
+      <span class="badge navy">總結與出處</span>
+      <h2 class="s-title">PGY 值班 4 句核心口訣與完整期刊文獻清單</h2>
+    </header>
+    <div class="s-main">
+      <div class="grid-4" style="flex-shrink: 0;">
+        <div class="card navy">
+          <h3>① 組織窗取代純時間窗</h3>
+          <p>側枝循環決定半影區壽命；&gt;4.5h 必憑影像不匹配篩選，<strong>無半影區硬溶栓死亡率飆至 17% vs 4%</strong>。</p>
+        </div>
+        <div class="card">
+          <h3>② 失能定溶栓、守紅線</h3>
+          <p>孤立失語也給 IVT（TNK 0.25 推注／tPA 0.9）；<strong>先測血糖</strong>、BP <strong>&lt;185/110</strong>（後 24h &lt;180/105）、D2N ≤60 分。</p>
+        </div>
+        <div class="card coral">
+          <h3>③ 大核心與 BAO 談期待</h3>
+          <p>≤4.5h LVO <strong>先 IVT 再 EVT</strong>；大核心（ASPECTS 3–5）降死但中位 mRS 仍 4；BAO（NIHSS ≥10, pc-ASPECTS ≥6）24h 內快取栓。</p>
+        </div>
+        <div class="card purple">
+          <h3>④ 守好邊界、穩做預防</h3>
+          <p>輕症非失能（NIHSS ≤3）給 <strong>21 天 DAPT</strong>；AF 給 DOAC 減半復發；MeVO 與取栓後 IA 溶栓 2026 指引<strong>不常規建議</strong>。</p>
+        </div>
+      </div>
+
+      <div class="card" style="flex: 1; overflow-y: auto;">
+        <h3>完整期刊參考文獻（含本簡報採用原圖標註與 DOI / PMID）</h3>
+        <div class="ref-grid">
+          <div><strong>[1] 核心主文獻（原圖：Fig. 1A, 1B, 2；Table 1–3）：</strong>Albers GW, Heit JJ (2026). Treatment of Acute Ischemic Stroke: A Review. <em>JAMA</em>. 336(22):2086–2097. <a href="https://doi.org/10.1001/jama.2026.19482" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.19482</a> · PMID 43018963.</div>
+          <div><strong>[2] 2026 最新指引：</strong>Prabhakaran S, Gonzalez NR, Zachrison KS, et al. (2026). 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA Guideline. <em>Stroke</em>. 57(8):e316–e436. <a href="https://doi.org/10.1161/STR.0000000000000513" target="_blank" rel="noopener">DOI: 10.1161/STR.0000000000000513</a>.</div>
+          <div><strong>[3] 原圖（Fig. 3，≤4.5h TNK vs tPA 森林圖）：</strong>Palaiodimou L, Katsanos AH, Turc G, et al. (2024). Tenecteplase vs Alteplase in Acute Ischemic Stroke Within 4.5 Hours: Systematic Review &amp; Meta-Analysis. <em>Neurology</em>. <a href="https://doi.org/10.1212/WNL.0000000000209903" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000209903</a> · PMID 39413337.</div>
+          <div><strong>[4] 原圖（Fig. 4，4.5–24h TNK 森林圖，CC-BY）：</strong>Wang et al. (2026). Tenecteplase for Acute Ischemic Stroke at 4.5 to 24 Hours: A Meta-Analysis of RCTs. <em>Stroke</em>. 57:50–62. <a href="https://doi.org/10.1161/STROKEAHA.125.053256" target="_blank" rel="noopener">DOI: 10.1161/STROKEAHA.125.053256</a> · PMID 41078125.</div>
+          <div><strong>[5] 原圖（Fig. 2，BAO 晚窗橋接 mRS 圖）：</strong>Li R, Yao X, Nogueira RG, et al. (2026). Tenecteplase Before Thrombectomy at 4.5 to 24 Hours for Basilar Artery Occlusion (ATTENTION LATE). <em>JAMA</em>. <a href="https://doi.org/10.1001/jama.2026.15496" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.15496</a> · PMID 42776543.</div>
+          <div><strong>[6] 原圖（Figure，取栓後 IA TNK 1 年圖）：</strong>Tong X et al. (2026). Intra-Arterial Tenecteplase After Endovascular Thrombectomy for Acute Stroke: One-Year Outcomes of ANGEL-TNK. <em>JAMA</em>. <a href="https://doi.org/10.1001/jama.2026.17558" target="_blank" rel="noopener">DOI: 10.1001/jama.2026.17558</a> · PMID 42804200.</div>
+          <div><strong>[7] 原圖（Fig. 1，輕微中風 DAPT+Statin KM 曲線）：</strong>Pan Y, Gao Y, Chen W, et al. (2026). Dual Antiplatelet Therapy and Immediate Intensive Statin in Mild Ischemic Stroke: A Randomized Trial. <em>Neurology</em>. 107(2):e218128. <a href="https://doi.org/10.1212/WNL.0000000000218128" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000218128</a> · PMID 42348803.</div>
+          <div><strong>[8] 奠基 IPD 統合分析（引用於 Albers 2026）：</strong>HERMES (<em>Lancet</em> 2016; <a href="https://doi.org/10.1016/S0140-6736(16)00163-X" target="_blank" rel="noopener">10.1016/S0140-6736(16)00163-X</a>) · AURORA (<em>Lancet</em> 2022; <a href="https://doi.org/10.1016/S0140-6736(21)01341-6" target="_blank" rel="noopener">10.1016/S0140-6736(21)01341-6</a>) · ATLAS 大核心 (<em>Lancet</em> 2026; <a href="https://doi.org/10.1016/S0140-6736(26)00876-7" target="_blank" rel="noopener">10.1016/S0140-6736(26)00876-7</a>).</div>
+          <div><strong>[9] 延伸溶栓與橋接關鍵 RCT：</strong>WAKE-UP (<em>NEJM</em> 2018) · EXTEND (<em>NEJM</em> 2019) · TRACE-III (<em>NEJM</em> 2024; <a href="https://doi.org/10.1056/NEJMoa2402980" target="_blank" rel="noopener">10.1056/NEJMoa2402980</a>) · BRIDGE-TNK (<em>NEJM</em> 2025; <a href="https://doi.org/10.1056/NEJMoa2503867" target="_blank" rel="noopener">10.1056/NEJMoa2503867</a>) · OPTION (<em>JAMA</em> 2026).</div>
+          <div><strong>[10] BAO、MeVO 與次級預防關鍵研究：</strong>ATTENTION &amp; BAOCHE (<em>NEJM</em> 2022) · DISCOUNT (<em>JAMA</em> 2026; <a href="https://doi.org/10.1001/jama.2026.8977" target="_blank" rel="noopener">10.1001/jama.2026.8977</a>) · Hu et al. MeVO (<em>NEJM</em> 2026) · Hao et al. DAPT (<em>BMJ</em> 2018).</div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-footer">
+      <span>本簡報專供 PGY 醫師教學與文獻評讀使用；非 CC-BY 原圖請勿未經授權公開轉載，詳見「圖片來源與文獻出處清單.md」。</span>
+      <span class="pnum">14 / 14</span>
+    </footer>
+  </section>
+
+</main>
+
+<!-- Speaker Transcript Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="雙人對談逐字稿">
+  <div class="notes-head">
+    <h3>🎙️ PGY × 神內主治雙人對談逐字稿（Gemini 3.8 TTS）</h3>
+    <button type="button" class="ctrl-btn" onclick="toggleNotes()">✕ 收合</button>
+  </div>
+  <p id="notesText"></p>
+</aside>
+
+<!-- Bottom Navigation & Audio Controls -->
+<nav class="controls" aria-label="簡報與語音控制列">
+  <button type="button" class="ctrl-btn" id="prevBtn" onclick="prevSlide()">← 上一頁</button>
+  <span class="ctrl-page" id="pageIndicator" aria-live="off">01 / 14</span>
+  <button type="button" class="ctrl-btn" id="nextBtn" onclick="nextSlide()">下一頁 →</button>
+  <button type="button" class="ctrl-btn" id="audioBtn" onclick="toggleAudio()" aria-pressed="false">🔊 播放語音 (P)</button>
+  <button type="button" class="ctrl-btn active" id="autoPlayBtn" onclick="toggleAutoPlay()" aria-pressed="true" title="本頁播畢自動切至下一頁">🔁 連播：開</button>
+  <select class="ctrl-btn" id="speedSelect" aria-label="語音播放速度">
+    <option value="0.9">0.9x</option>
+    <option value="1" selected>1.0x</option>
+    <option value="1.25">1.25x</option>
+  </select>
+  <button type="button" class="ctrl-btn" id="notesBtn" onclick="toggleNotes()" aria-expanded="false" aria-controls="notesDrawer">📝 講稿 (N)</button>
+  <button type="button" class="ctrl-btn" onclick="openGrid()">🗂️ 總覽 (G)</button>
+  <button type="button" class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</nav>
+
+<!-- Native Modal Dialog: Figure Lightbox (modern-web-guidance: dialog + light-dismiss-a-dialog) -->
+<dialog id="lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lbTitle">
+  <div class="lb-top">
+    <h1 id="lbTitle">論文原圖檢視</h1>
+    <form method="dialog">
+      <button type="submit" class="ctrl-btn" autofocus>✕ 關閉 (Esc)</button>
+    </form>
+  </div>
+  <div class="lb-img-box">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <p class="lb-cap" id="lbCap"></p>
+</dialog>
+
+<!-- Native Modal Dialog: Slide Overview Grid -->
+<dialog id="gridModal" class="grid-dialog" closedby="any" aria-labelledby="gridTitle">
+  <div class="grid-top">
+    <h1 id="gridTitle">🗂️ 投影片總覽（點擊跳轉）</h1>
+    <form method="dialog">
+      <button type="submit" class="ctrl-btn" autofocus>✕ 關閉 (Esc)</button>
+    </form>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</dialog>
+
+<audio id="slideAudio" preload="none"></audio>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  let autoAdvance = true;
+
+  const audioEl = document.getElementById('slideAudio');
+  const audioBtn = document.getElementById('audioBtn');
+  const autoPlayBtn = document.getElementById('autoPlayBtn');
+  const speedSelect = document.getElementById('speedSelect');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesBtn = document.getElementById('notesBtn');
+  const lightbox = document.getElementById('lightbox');
+  const gridModal = document.getElementById('gridModal');
+  const liveAnnouncer = document.getElementById('liveAnnouncer');
+
+  if (new URLSearchParams(location.search).get('qa') === '1') {
+    document.body.classList.add('qa-mode');
+  }
+
+  // Fallback for browsers without native <dialog closedby="any"> (e.g., Safari)
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dlg) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressedOutside = false;
+      dlg.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, dlg); });
+      dlg.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e, dlg)) dlg.close();
+        pressedOutside = false;
+      });
+    }
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateAudioBtn(playing) {
+    audioBtn.textContent = playing ? '⏸️ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    audioBtn.classList.toggle('playing', playing);
+    audioBtn.setAttribute('aria-pressed', String(playing));
+  }
+
+  function toggleAutoPlay() {
+    autoAdvance = !autoAdvance;
+    autoPlayBtn.textContent = autoAdvance ? '🔁 連播：開' : '🔁 連播：關';
+    autoPlayBtn.classList.toggle('active', autoAdvance);
+    autoPlayBtn.setAttribute('aria-pressed', String(autoAdvance));
+  }
+
+  function loadAudioForSlide(idx, shouldPlay = false) {
+    audioEl.pause();
+    audioEl.src = `assets/audio/slide_${pad(idx + 1)}.mp3`;
+    audioEl.playbackRate = Number(speedSelect.value);
+    if (shouldPlay) {
+      audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    } else {
+      updateAudioBtn(false);
+    }
+  }
+
+  function toggleAudio() {
+    const expected = `slide_${pad(cur + 1)}.mp3`;
+    if (!audioEl.src || !audioEl.src.endsWith(expected)) {
+      loadAudioForSlide(cur, true);
+      return;
+    }
+    audioEl.playbackRate = Number(speedSelect.value);
+    if (audioEl.paused) {
+      audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    } else {
+      audioEl.pause();
+      updateAudioBtn(false);
+    }
+  }
+
+  speedSelect.addEventListener('change', () => {
+    audioEl.playbackRate = Number(speedSelect.value);
+  });
+
+  audioEl.addEventListener('ended', () => {
+    if (autoAdvance && cur < total - 1) {
+      goSlide(cur + 1, true);
+    } else {
+      updateAudioBtn(false);
+    }
+  });
+
+  let firstRender = true;
+  function goSlide(idx, autoPlay = false) {
+    cur = Math.max(0, Math.min(total - 1, idx));
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === cur);
+      s.classList.toggle('animate-in', !firstRender && i === cur);
+    });
+    firstRender = false;
+    document.getElementById('pageIndicator').textContent = `${pad(cur + 1)} / ${pad(total)}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / total) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    const title = slides[cur].dataset.title || '';
+    document.title = `${title} (${cur + 1}/${total})｜急性缺血性中風 PGY 教學`;
+    liveAnnouncer.textContent = `第 ${cur + 1} 頁，共 ${total} 頁：${title}`;
+    if (!document.body.classList.contains('qa-mode')) {
+      history.replaceState(null, '', `#slide=${cur + 1}`);
+    }
+    loadAudioForSlide(cur, autoPlay);
+    renderGrid();
+  }
+
+  function nextSlide() { goSlide(cur + 1); }
+  function prevSlide() { goSlide(cur - 1); }
+
+  function toggleNotes() {
+    const open = notesDrawer.classList.toggle('open');
+    notesBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function renderGrid() {
+    const gl = document.getElementById('gridList');
+    gl.innerHTML = '';
+    slides.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `grid-item ${i === cur ? 'cur' : ''}`;
+      btn.innerHTML = `<span class="gnum">SLIDE ${pad(i + 1)}</span><span class="gtitle"></span>`;
+      btn.querySelector('.gtitle').textContent = s.dataset.title || '';
+      btn.addEventListener('click', () => {
+        goSlide(i);
+        gridModal.close();
+      });
+      gl.appendChild(btn);
+    });
+  }
+
+  function openGrid() {
+    renderGrid();
+    if (!gridModal.open) gridModal.showModal();
+  }
+
+  function openLightbox(btn) {
+    const img = btn.querySelector('img');
+    const cap = btn.closest('figure')?.querySelector('.fig-cap-text') || btn.closest('figure')?.querySelector('.fig-cap');
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lbImg').alt = img.alt;
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : img.alt;
+    document.getElementById('lbTitle').textContent = slides[cur].dataset.title || '論文原圖檢視';
+    if (!lightbox.open) lightbox.showModal();
+  }
+
+  // Quiz
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  // ==================== SLIDE 12: ACUTE STROKE SIMULATOR ====================
+  const hoursEl = document.getElementById('onsetHours');
+  const hoursDisplay = document.getElementById('hoursDisplay');
+  const chkDisabling = document.getElementById('chkDisabling');
+  const chkNoContra = document.getElementById('chkNoContra');
+  const chkBpOk = document.getElementById('chkBpOk');
+  const chkMismatch = document.getElementById('chkMismatch');
+  const chkEvtAvail = document.getElementById('chkEvtAvail');
+  const chkMinorDapt = document.getElementById('chkMinorDapt');
+  const selVessel = document.getElementById('selVessel');
+  const selCore = document.getElementById('selCore');
+
+  function syncSliderVisual() {
+    hoursEl.style.setProperty('--attr-min', hoursEl.min || 0.5);
+    hoursEl.style.setProperty('--attr-max', hoursEl.max || 24);
+    hoursEl.style.setProperty('--control-value', hoursEl.value);
+    const valText = `${Number(hoursEl.value).toFixed(1)} 小時`;
+    hoursDisplay.textContent = valText;
+    hoursEl.setAttribute('aria-valuetext', valText);
+  }
+
+  function setBox(id, cls, title, desc) {
+    const box = document.getElementById(id);
+    box.className = `verdict-box ${cls}`;
+    box.querySelector('.verdict-title').textContent = title;
+    box.querySelector('.verdict-desc').textContent = desc;
+  }
+
+  function updateSimulator() {
+    syncSliderVisual();
+    const h = Number(hoursEl.value);
+    const disabling = chkDisabling.checked;
+    const noContra = chkNoContra.checked;
+    const bpOk = chkBpOk.checked;
+    const mismatch = chkMismatch.checked;
+    const evtAvail = chkEvtAvail.checked;
+    const minorDapt = chkMinorDapt.checked;
+    const vessel = selVessel.value;
+    const core = selCore.value;
+
+    // 1. IVT Decision
+    let ivtGiven = false;
+    if (!noContra || core === 'massive') {
+      setBox('verdictIvt', 'stop', '⛔ 禁用 IVT（具絕對禁忌或 >1/3 MCA 既成大梗塞）',
+        '若 NCCT 顯示顱內出血、>1/3 MCA 明確低密度或具凝血／近期頭傷手術禁忌，禁止溶栓；若為 LVO 仍應獨立評估直接取栓。');
+    } else if (!disabling) {
+      setBox('verdictIvt', 'warn', '⚠️ 不建議 IVT（非失能性輕微症狀）',
+        '2026 AHA/ASA 指引不建議對非失能症狀（如孤立感覺異常）給予 IVT，以免承擔 2–3% sICH 風險；改以抗血小板治療。');
+    } else if (!bpOk) {
+      setBox('verdictIvt', 'warn', '⚠️ 暫緩給藥：先以 IV 藥物將血壓降至 <185/110 mmHg',
+        '確認無其他禁忌後，使用 IV labetalol / nicardipine 安全降壓達標即刻給藥；切勿因降壓過度耽誤，達標後 24h 維持 <180/105 mmHg。');
+    } else if (h <= 4.5) {
+      ivtGiven = true;
+      setBox('verdictIvt', 'go', '✅ 強烈建議立即 IVT（Class 1：TNK 0.25 mg/kg 或 Alteplase 0.9 mg/kg）',
+        `發病 ${h.toFixed(1)}h 具失能症狀且無禁忌：每治 100 人增約 10 位極佳預後（mRS 0–1，NNT≈10；sICH +2–3%）。目標 Door-to-Needle ≤60 分；若合併 LVO 仍須「先 IVT 再 EVT」。`);
+    } else if (h <= 9) {
+      if (mismatch && core === 'small') {
+        ivtGiven = true;
+        setBox('verdictIvt', 'go', '✅ 可考慮延伸時間窗 IVT（4.5–9h 具灌流／DWI-FLAIR 不匹配）',
+          'EXTEND（aRR 1.44）與 3 試驗彙整（36% vs 26%, P=.01）及 WAKE-UP（OR 1.61）支持具可挽救半影區者給藥；仍須留意 sICH 2–3%。');
+      } else {
+        setBox('verdictIvt', 'stop', '☠️ 切勿給予 IVT！無可挽救半影區恐顯著提高死亡率',
+          '關鍵實證警訊：發病 >4.5h 若灌流影像顯示無半影區（或已形成大核心）卻給 alteplase，死亡率由 4% 暴增至 17%！');
+      }
+    } else {
+      // 9 - 24h
+      if (mismatch && core === 'small' && !evtAvail && vessel === 'ant_lvo') {
+        ivtGiven = true;
+        setBox('verdictIvt', 'go', '✅ 無法取得 EVT 之 LVO：可考慮 TNK 0.25 mg/kg（TRACE-III 證據）',
+          'TRACE-III（n=516, 4.5–24h LVO 無取栓資源）顯示 TNK 提升 mRS 0–1（33.0% vs 24.2%, RR 1.37；sICH 3.0% vs 0.8%）；若有取栓資源仍以 EVT 為主。');
+      } else if (mismatch && core === 'small' && vessel === 'none') {
+        setBox('verdictIvt', 'warn', '🟡 前沿證據（OPTION 試驗）：謹慎個案評估 TNK（非美歐常規）',
+          '中國 OPTION 試驗（n=284, 非 LVO 4.5–24h）顯示 TNK 增 mRS 0–1（43.6% vs 34.2%），sICH 2.8% vs 0%；屬跨族群驗證中證據。');
+      } else {
+        setBox('verdictIvt', 'stop', '⛔ 9–24h 不建議常規 IVT',
+          evtAvail ? '若可取得機械取栓且為 LVO，應優先進行 EVT（TIMELESS / ATTENTION-LATE 未證實晚窗橋接優於直接取栓）。' : '缺乏灌流不匹配證據或已形成大核心，不可超時給藥。');
+      }
+    }
+
+    // 2. EVT Decision
+    if (vessel === 'none') {
+      setBox('verdictEvt', 'info', 'ℹ️ 無 LVO：非機械取栓適應症',
+        'CTA/MRA 未見大血管阻塞，無須啟動導管取栓；專注於 IVT（若適用）或抗血小板／病因學評估。');
+    } else if (vessel === 'mevo') {
+      setBox('verdictEvt', 'stop', '⛔ 中／遠端血管阻塞（MeVO，非優勢 M2）：2026 指引不常規建議 EVT',
+        'DISTAL、ESCAPE-MeVO 均無獲益，DISCOUNT 因 sICH 高達 11% vs 3%（P=.008）提前終止；僅在極少數 NIHSS ≥6 且大範圍半影區個案由神經介入團隊討論。');
+    } else if (core === 'massive') {
+      setBox('verdictEvt', 'stop', '⛔ 超大既成梗塞（ASPECTS 0–2 / >1/3 MCA）：通常不建議 EVT',
+        '既成壞死範圍過大，再灌流出血轉化與腦水腫風險極高，缺乏明確功能獲益證據。');
+    } else if (vessel === 'basilar') {
+      setBox('verdictEvt', evtAvail ? 'go' : 'warn',
+        evtAvail ? '✅ 強烈建議基底動脈 EVT（Class 1，≤24h）' : '🚨 需立即聯繫轉院至具 EVT 能力中心！',
+        'ATTENTION（≤12h：46% vs 23%）與 BAOCHE（6–24h：46% vs 24%）證實大幅提升獨立行走率（mRS 0–3）。若為 4.5–24h 直達取栓中心，火速取栓優先（ATTENTION-LATE 顯示晚窗加給 TNK 未增額外獲益）。');
+    } else if (vessel === 'ant_lvo') {
+      if (core === 'large') {
+        setBox('verdictEvt', evtAvail ? 'go' : 'warn',
+          evtAvail ? '✅ 建議／合理考慮大核心 EVT（ASPECTS 3–5 或 70–150 mL）' : '🚨 評估緊急轉送具 EVT 能力中心（大核心）',
+          'ATLAS（6 RCTs, n=1,886）證實降 90 天死亡率（31.1% vs 37.3%, NNT≈16）且不增 sICH（1.1% vs 1.0%）；但務必與家屬溝通中位 mRS 仍為 4（非完全康復）。');
+      } else if (h <= 6) {
+        setBox('verdictEvt', evtAvail ? 'go' : 'warn',
+          evtAvail ? '✅ 強烈建議前循環 EVT（Class 1，0–6h，無須等 CTP）' : '🚨 立即啟動 Drip-and-Ship 轉送取栓中心！',
+          'HERMES（N=1,287）證實 mRS 0–2 達 46% vs 27%（acOR 2.49, NNT≈5），sICH 無增加（4.4% vs 4.3%）。目標 Door-to-Device ≤90 分（轉院 ≤60 分）。');
+      } else if (mismatch) {
+        setBox('verdictEvt', evtAvail ? 'go' : 'warn',
+          evtAvail ? '✅ 強烈建議延伸窗前循環 EVT（Class 1，6–24h 具半影區）' : '🚨 緊急轉送取栓中心（若無法取栓則見上方 TRACE-III）',
+          'AURORA（n=505）證實 mRS 0–2 達 45.9% vs 19.3%（acOR 2.42, NNT≈4），跨年齡（含 ≥80 歲）與 NIHSS ≥18 一致獲益。');
+      } else {
+        setBox('verdictEvt', 'warn', '⚠️ 6–24h 缺灌流不匹配：請立即補做 CTP/MRP 或確認 ASPECTS',
+          '超過 6 小時前循環 LVO 須確認尚有可挽救半影區或符合大核心 EVT 條件，再決定是否取栓。');
+      }
+    }
+
+    // 3. Secondary / Postacute Care
+    if (ivtGiven) {
+      setBox('verdictCare', 'info', '🛡️ 溶栓後 24 小時嚴格監護：禁抗血栓藥 ＋ BP <180/105 mmHg',
+        '收住 ICU / Stroke Unit 監測神經學與血壓，24 小時後追蹤影像確認無出血再啟動抗血小板或抗凝血劑；並同步完成心電圖、心律監測、血脂與 HbA1c 病因評估。');
+    } else if (minorDapt && vessel === 'none') {
+      setBox('verdictCare', 'go', '💊 24 小時內啟動 21 天雙重抗血小板治療（DAPT）',
+        'Aspirin 75–100 mg/日 ＋ Clopidogrel（Load 300/600 mg → 75 mg/日）× 21 天後改單藥（每千人減 19 例復發、增 2 例顱外出血）；合併高強度 Statin 與危險因子控制。');
+    } else if (core === 'large') {
+      setBox('verdictCare', 'warn', '🗣️ 術前預期管理（Goal of Care）＋ 惡性腦水腫監測',
+        '誠實告知家屬大核心中風之失能預期（中位 mRS 4），監測意識與顱內壓變化，及早規劃跨領域復健與次級預防（若發現 AF 則用 DOAC 取代抗血小板藥）。');
+    } else {
+      setBox('verdictCare', 'info', '🏥 急性期抗血小板 / 次級預防與完整病因檢查',
+        '若排除心因性栓塞且無出血，啟動抗血小板藥與 Statin；若查出 AF 則改用 DOAC（降 50% 復發中風，不常規併抗血小板藥）。隱源性中風安排 2 週門診心律監測。');
+    }
+  }
+
+  function loadPreset(key, btn) {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (key === 'aphasia') {
+      hoursEl.value = 2.0; chkDisabling.checked = true; chkNoContra.checked = true;
+      chkBpOk.checked = true; chkMismatch.checked = false; chkEvtAvail.checked = true;
+      chkMinorDapt.checked = true; selVessel.value = 'none'; selCore.value = 'small';
+    } else if (key === 'nomismatch') {
+      hoursEl.value = 7.5; chkDisabling.checked = true; chkNoContra.checked = true;
+      chkBpOk.checked = true; chkMismatch.checked = false; chkEvtAvail.checked = true;
+      chkMinorDapt.checked = false; selVessel.value = 'mevo'; selCore.value = 'small';
+    } else if (key === 'largecore') {
+      hoursEl.value = 10.0; chkDisabling.checked = true; chkNoContra.checked = true;
+      chkBpOk.checked = true; chkMismatch.checked = true; chkEvtAvail.checked = true;
+      chkMinorDapt.checked = false; selVessel.value = 'ant_lvo'; selCore.value = 'large';
+    } else if (key === 'basilar') {
+      hoursEl.value = 14.0; chkDisabling.checked = true; chkNoContra.checked = true;
+      chkBpOk.checked = true; chkMismatch.checked = true; chkEvtAvail.checked = true;
+      chkMinorDapt.checked = false; selVessel.value = 'basilar'; selCore.value = 'small';
+    }
+    updateSimulator();
+  }
+
+  [hoursEl, chkDisabling, chkNoContra, chkBpOk, chkMismatch, chkEvtAvail, chkMinorDapt, selVessel, selCore]
+    .forEach(el => el.addEventListener('input', updateSimulator));
+  [chkDisabling, chkNoContra, chkBpOk, chkMismatch, chkEvtAvail, chkMinorDapt, selVessel, selCore]
+    .forEach(el => el.addEventListener('change', updateSimulator));
+  loadPreset('aphasia', document.querySelector('.preset-btn'));
+
+  // Keyboard navigation (skip when typing or inside open modal dialog)
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.open || gridModal.open) return;
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.activeElement.tagName !== 'BUTTON')) {
+      e.preventDefault(); nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); prevSlide();
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'g') {
+      openGrid();
+    } else if (e.key.toLowerCase() === 'p') {
+      toggleAudio();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const m = location.hash.match(/slide=(\d+)/);
+    if (m && parseInt(m[1], 10) - 1 !== cur) goSlide(parseInt(m[1], 10) - 1);
+  });
+
+  const initMatch = location.hash.match(/slide=(\d+)/);
+  goSlide(initMatch ? parseInt(initMatch[1], 10) - 1 : 0);
+</script>
+</body>
+</html>
