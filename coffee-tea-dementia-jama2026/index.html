@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咖啡、茶與失智風險：JAMA 2026 大型世代研究教學簡報｜Zhang et al.</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102440;
+    --teal: #0F766E;
+    --teal-light: #14B8A6;
+    --teal-soft: #E6F4F1;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --coffee: #6F4E37;
+    --coffee-soft: #F7EFE9;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #D97706); width: 8.33%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px 20px 66px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.22);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 55%, #3E2723 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #D97706; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 48px 58px 36px 52px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 15px; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .kicker-pill { background: rgba(217,119,6,0.25); border: 1px solid rgba(251,191,36,0.5); color: #FDE68A; padding: 3px 10px; border-radius: 999px; font-size: 12px; letter-spacing: 0.5px; }
+  .cover-title { font-size: clamp(28px, 3.3vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 14px; }
+  .cover-sub { color: #E2E8F0; font-size: 16.5px; line-height: 1.55; max-width: 960px; }
+  .cover-stats { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
+  .c-stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 18px; }
+  .c-stat strong { display: block; font-size: 22px; color: #FDE68A; font-weight: 800; }
+  .c-stat span { font-size: 12px; color: #CBD5E1; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 12px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.16); border-color: #5EEAD4; }
+  .cover-card h4 { color: #5EEAD4; font-size: 15.5px; margin-bottom: 6px; }
+  .cover-card p { color: #F1F5F9; font-size: 13px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #CBD5E1; font-size: 12.2px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 12px; gap: 12px; flex-wrap: wrap; }
+
+  /* Standard Slide */
+  .s-topbar { height: 6px; background: linear-gradient(90deg, var(--navy), var(--teal)); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 14px; padding: 14px 34px 11px 34px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 12.5px; font-weight: 700; padding: 5px 13px; border-radius: 999px; white-space: nowrap; }
+  .badge.coffee { background: var(--coffee); }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .badge.amber { background: var(--amber); }
+  .s-title { font-size: clamp(19px, 1.85vw, 24.5px); font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .s-main { flex: 1; padding: 16px 34px 12px 34px; display: flex; flex-direction: column; gap: 13px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 13px; min-height: 0; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 13px 17px 13px 21px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coffee::before { background: var(--coffee); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card.amber::before { background: #D97706; }
+  .card h3 { font-size: 15.8px; font-weight: 800; color: var(--teal); margin-bottom: 7px; }
+  .card.coffee h3 { color: var(--coffee); }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .card.amber h3 { color: var(--amber); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 6.5px; }
+  .bullets li { font-size: 13.4px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .chart-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px 16px 10px 16px; display: flex; flex-direction: column; min-height: 0; position: relative; cursor: zoom-in; }
+  .chart-card:hover { border-color: var(--teal); }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .chart-head h4 { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .chart-tag { font-size: 10.8px; background: #F1F5F9; color: var(--slate); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .chart-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .chart-body svg { width: 100%; height: 100%; max-height: 100%; }
+  .chart-cap { font-size: 11.4px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: center; }
+  .kpi-box.teal { border-top: 4px solid var(--teal); }
+  .kpi-box.coffee { border-top: 4px solid var(--coffee); }
+  .kpi-box.muted { border-top: 4px solid #94A3B8; }
+  .kpi-box.coral { border-top: 4px solid var(--coral); }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+  .kpi-box.teal .kpi-val { color: var(--teal); }
+  .kpi-box.coffee .kpi-val { color: var(--coffee); }
+  .kpi-box.coral .kpi-val { color: var(--coral); }
+  .kpi-sub { font-size: 11.6px; color: var(--slate); margin-top: 4px; line-height: 1.3; }
+
+  .banner { border-radius: var(--radius); padding: 11px 16px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.3px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner.coffee { border-color: var(--coffee); background: var(--coffee-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+  .banner.coffee .blabel { color: var(--coffee); }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 12.8px; font-weight: 700; padding: 8px 11px; text-align: left; }
+  td { font-size: 12.6px; line-height: 1.4; padding: 7.5px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  .mech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; flex: 1; }
+  .mech-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 15px 17px; display: flex; flex-direction: column; gap: 7px; border-top: 5px solid var(--teal); }
+  .mech-card.coffee { border-top-color: var(--coffee); }
+  .mech-card.amber { border-top-color: #D97706; }
+  .mech-card.navy { border-top-color: var(--navy); }
+  .mech-icon { font-size: 20px; margin-bottom: 2px; }
+  .mech-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); }
+  .mech-card p { font-size: 13px; line-height: 1.48; color: var(--ink); }
+  .mech-ref { font-size: 11px; color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+  /* Interactive Simulator (Slide 10) */
+  .sim-wrap { display: grid; grid-template-columns: 1.15fr 1.15fr; gap: 16px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .slider-group { display: flex; flex-direction: column; gap: 5px; }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .slider-head label { font-size: 13.8px; font-weight: 800; color: var(--navy); }
+  .slider-val { font-size: 14px; font-weight: 800; color: var(--teal); }
+  input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+  .slider-hint { font-size: 11.2px; color: var(--muted); }
+  .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tog-btn {
+    border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 9px; padding: 7px 10px;
+    font-size: 12.2px; font-family: inherit; text-align: left; cursor: pointer; color: var(--ink);
+    display: flex; align-items: center; gap: 7px; transition: all 0.15s;
+  }
+  .tog-btn:hover { border-color: var(--teal); }
+  .tog-btn.on { border-color: var(--coral); background: var(--coral-soft); color: var(--coral); font-weight: 700; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 16px 19px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .meter-track { height: 14px; border-radius: 999px; background: #E2E8F0; overflow: hidden; position: relative; }
+  .meter-fill { height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.25s, background 0.25s; }
+  .meter-marks { display: flex; justify-content: space-between; font-size: 10.8px; color: var(--muted); margin-top: 3px; }
+  .sim-badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 13.8px; font-weight: 800; width: fit-content; }
+  .sim-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+  .sim-stat small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .sim-stat strong { font-size: 15px; color: var(--navy); }
+  .sim-advice { background: var(--teal-soft); border: 1px solid var(--teal); border-radius: 10px; padding: 10px 13px; font-size: 12.6px; line-height: 1.48; color: var(--ink); }
+
+  /* Quiz (Slide 11) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-num { font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.5px; }
+  .q-card h4 { font-size: 14px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; line-height: 1.35; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12px; line-height: 1.42; color: var(--slate); display: none; margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  /* Summary & Refs (Slide 12) */
+  .take-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+  .take-box { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--teal); border-radius: 11px; padding: 11px 13px; }
+  .take-box.coffee { border-top-color: var(--coffee); }
+  .take-box.amber { border-top-color: #D97706; }
+  .take-box.navy { border-top-color: var(--navy); }
+  .take-box h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+  .take-box p { font-size: 12px; color: var(--slate); line-height: 1.4; }
+  .ref-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+  .ref-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 15px; overflow-y: auto; }
+  .ref-box h4 { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 7px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; }
+  .ref-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .ref-list li { font-size: 11.4px; line-height: 1.42; color: var(--slate); }
+  .ref-list li strong { color: var(--ink); }
+
+  .s-footer { height: 38px; padding: 0 34px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); background: var(--surface); flex-shrink: 0; gap: 12px; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12px; white-space: nowrap; }
+
+  /* Controls */
+  .controls { position: fixed; bottom: 11px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 12.5px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 17px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 15px 20px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 12.5px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 13.8px; line-height: 1.62; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { width: min(1050px, 92vw); height: min(620px, 78vh); background: #FFF; border-radius: 14px; padding: 22px; display: flex; align-items: center; justify-content: center; }
+  .lightbox-inner svg { width: 100%; height: 100%; }
+  .lightbox-cap { color: #E2E8F0; font-size: 13.5px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 36px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1120px; margin: 18px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 14px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 14px; font-weight: 700; line-height: 1.35; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .lightbox, body.video-mode .grid-modal { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：咖啡、茶與失智風險（JAMA 2026）"
+    data-notes="【主持】哈囉大家好，歡迎來到我們的醫學文獻教學簡報！很多人每天早上都要來一杯咖啡或熱茶，但門診裡超常被問到一題：長期喝咖啡跟茶，真的跟失智風險比較低有關嗎？ 【醫師】二零二六年三月，哈佛公衛跟布萊根婦女醫院團隊在頂尖期刊 JAMA 發表了一項超大型世代研究，追蹤超過十三萬一千人、長達四十三年，而且終於把「有咖啡因」跟「無咖啡因」分開比較清楚了！ 【主持】今天這十二頁簡報會帶大家看懂研究設計、風險比、最佳飲用甜區、生物機轉，還有觀察性研究不能忽略的限制。先提醒一下，因為 JAMA 原站受防護、本地尚未取得 PDF，所有圖表都誠實標明為依 PubMed 官方摘要與實證數據繪製的教學圖表，絕不假冒期刊原圖。">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">
+          <span>JAMA 2026 文獻導讀與臨床教學</span>
+          <span class="kicker-pill">DOI: 10.1001/jama.2025.27259 ｜ PMID: 41661604</span>
+        </div>
+        <h1 class="cover-title">咖啡、茶與失智風險：<br>43 年大型世代研究教我們什麼？</h1>
+        <p class="cover-sub">
+          <em>Coffee and Tea Intake, Dementia Risk, and Cognitive Function</em><br>
+          Zhang Y, Liu Y, Li Y, et al.｜<em>JAMA</em>. 2026;335(11):961–974（Harvard T.H. Chan School of Public Health &amp; Brigham and Women's Hospital）
+        </p>
+        <div class="cover-stats">
+          <div class="c-stat"><strong>131,821</strong><span>總追蹤人數（NHS + HPFS）</span></div>
+          <div class="c-stat"><strong>長達 43 年</strong><span>追蹤期（中位 36.8 年）</span></div>
+          <div class="c-stat"><strong>11,033 例</strong><span>新發失智事件</span></div>
+          <div class="c-stat"><strong>HR 0.82</strong><span>含因咖啡 Q4 vs Q1 失智風險</span></div>
+        </div>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 背景與研究設計</h4>
+          <p>過去研究為何結論不一？兩大經典世代如何長期追蹤？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>02 主要與次要實證結果</h4>
+          <p>失智風險、主觀認知退化與客觀 TICS 分數完整解析。</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>03 生物機轉與批判評讀</h4>
+          <p>咖啡因 vs 無因咖啡的線索，與觀察性研究 5 大限制。</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(9)">
+          <h4>04 互動模擬器與測驗</h4>
+          <p>每日咖啡因甜區模擬器 ＋ 3 題臨床判讀快問快答。</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📌 透明聲明：JAMA 全文 PDF 受網站防護未取得本地檔，本簡報圖表為依 PubMed/摘要實證數據繪製之教學圖表（零假冒原圖）</span>
+        <span>⌨️ ← → 換頁 ｜ P 播放語音 ｜ G 總覽 ｜ N 講稿 ｜ 點擊圖表放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 RATIONALE ==================== -->
+  <section class="slide" data-title="研究背景：為何過去證據仍無定論？"
+    data-notes="【主持】醫師，過去二十年其實也有不少咖啡跟失智的研究，為什麼大家總是聽得霧煞煞、感覺結論很不一致？ 【醫師】關鍵在於四個方法學缺口。第一，以前常把所有咖啡混在一起算，分不清楚保護關聯到底來自咖啡因，還是其他植化素；第二，失智病理醞釀長達二三十年，追蹤太短很容易受到反向因果干擾。 【主持】第三跟第四個缺口呢？ 【醫師】第三是過去常只靠一次問卷，沒辦法反映幾十年的習慣改變；第四是結局指標太單一。而這篇 JAMA 研究把有因咖啡、無因咖啡跟茶獨立分析，從中年追蹤長達四十三年，每兩到四年重複問卷，還同時看失智診斷、主觀認知退化跟客觀測驗三層結局！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">01 背景與研究設計</span>
+      <h2 class="s-title">過去研究為何結論不一？JAMA 2026 補上的 4 個方法學缺口</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">方法學面向</th>
+            <th style="width:36%;">過往多數觀察性研究的限制</th>
+            <th style="width:44%;">Zhang et al. (<em>JAMA</em> 2026) 的改良設計</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>含因 vs. 無因區分</td>
+            <td>常將咖啡合併計算，無法區分保護關聯來自<strong>咖啡因</strong>或<strong>非咖啡因植化素</strong></td>
+            <td>獨立分析<strong>含因咖啡、無因咖啡、茶</strong>三種暴露，直接對照比較</td>
+          </tr>
+          <tr>
+            <td>追蹤時間長度</td>
+            <td>追蹤期多為數年到十餘年，易受早期亞臨床退化造成的<strong>反向因果</strong>影響</td>
+            <td>自中年開始追蹤<strong>長達 43 年（中位 36.8 年，IQR 28–42）</strong>，累積 11,033 例失智</td>
+          </tr>
+          <tr>
+            <td>飲食測量頻率</td>
+            <td>常僅依賴基線單一時間點問卷，無法捕捉數十年的習慣改變</td>
+            <td>每 <strong>2–4 年</strong>以驗證過的食物頻率問卷（FFQ）重複評估長期平均攝取</td>
+          </tr>
+          <tr>
+            <td>認知結局層次</td>
+            <td>多僅聚焦單一指標（如臨床診斷或單一量表）</td>
+            <td>同時納入<strong>① 臨床失智、② 主觀認知退化（SCD）、③ 客觀神經心理測驗</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex:0.85;">
+        <div class="card coffee" style="flex:1;">
+          <h3>核心研究問題（Objective）</h3>
+          <p style="font-size:14.2px; line-height:1.55; color:var(--ink);">
+            在無基線癌症、巴金森氏症與失智症的美國成人中，長期規律攝取<strong>含因咖啡</strong>、<strong>無因咖啡</strong>與<strong>茶</strong>，是否與較低的失智風險、較少的主觀認知退化，以及較佳的客觀認知功能表現相關？
+          </p>
+        </div>
+        <div class="card navy" style="flex:1;">
+          <h3>教學切入點（臨床讀paper心法）</h3>
+          <ul class="bullets">
+            <li>● <strong>生物學特異性檢驗：</strong>如果真的只是「健康使用者偏差」（愛喝咖啡的人整體比較健康），無因咖啡也應該出現類似保護效果嗎？這是判讀本篇的關鍵亮點！</li>
+            <li>● <strong>效果量與因果邊界：</strong>縱使樣本超過 13 萬人，仍屬<strong>前瞻性觀察性研究</strong>，無法直接宣稱因果。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ DOI: 10.1001/jama.2025.27259 ｜ PMID: 41661604</span>
+      <span class="pnum">02 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 STUDY DESIGN & COHORTS ==================== -->
+  <section class="slide" data-title="研究設計：NHS 與 HPFS 兩大世代"
+    data-notes="【主持】我們來看這兩大美國經典世代的輪廓！一個是護理師健康研究 NHS，另一個是健康專業人員追蹤研究 HPFS。 【醫師】對，NHS 納入八萬六千六百零六位女性，從一九八零年追到二零二三年，基線平均四十六歲；HPFS 納入四萬五千兩百一十五位男性，從一九八六年追到二零二三年，基線平均五十四歲。兩世代加起來一共十三萬一千八百二十一人，中位追蹤三十六點八年，累計一萬一千零三十三例新發失智！ 【主持】讀表時有一個細節一定要提醒大家對不對？ 【醫師】沒錯！最下面這一行寫得很清楚：電話客觀神經心理測驗，也就是 TICS 跟全球認知 z 分數，只在 NHS 女性世代執行，HPFS 男性並沒有這一層資料，外推結論時一定要把這件事放在心裡。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">01 背景與研究設計</span>
+      <h2 class="s-title">兩大美國前瞻性世代：131,821 人、長達 43 年追蹤架構</h2>
+    </div>
+    <div class="s-main">
+      <div class="chart-card" style="flex:0.95;" onclick="openLightbox(this)">
+        <div class="chart-head">
+          <h4>研究追蹤時間軸與收案架構（示意圖）</h4>
+          <span class="chart-tag">依 PubMed 摘要設計資訊繪製｜點擊放大</span>
+        </div>
+        <div class="chart-body">
+          <svg viewBox="0 0 1120 215" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="1120" height="215" fill="#F8FAFC" rx="10"/>
+            <!-- Axis -->
+            <line x1="170" y1="168" x2="1060" y2="168" stroke="#94A3B8" stroke-width="2"/>
+            <!-- Year ticks -->
+            <g font-size="13" fill="#475569" text-anchor="middle" font-weight="600">
+              <text x="190" y="190">1980</text>
+              <text x="310" y="190">1986</text>
+              <text x="490" y="190">1995</text>
+              <text x="690" y="190">2005</text>
+              <text x="890" y="190">2015</text>
+              <text x="1040" y="190">2023</text>
+            </g>
+            <!-- NHS Bar -->
+            <text x="24" y="64" font-size="15" font-weight="800" fill="#0F766E">NHS 女性世代</text>
+            <text x="24" y="84" font-size="12" fill="#475569">n = 86,606 (65.7%)</text>
+            <rect x="190" y="42" width="850" height="38" rx="19" fill="#0F766E"/>
+            <text x="615" y="66" font-size="13.5" fill="#FFF" font-weight="700" text-anchor="middle">43 年追蹤（基線平均 46.2 ± 7.2 歲）｜每 2–4 年 FFQ 問卷</text>
+            <!-- HPFS Bar -->
+            <text x="24" y="128" font-size="15" font-weight="800" fill="#1B365D">HPFS 男性世代</text>
+            <text x="24" y="148" font-size="12" fill="#475569">n = 45,215 (34.3%)</text>
+            <rect x="310" y="106" width="730" height="38" rx="19" fill="#1B365D"/>
+            <text x="675" y="130" font-size="13.5" fill="#FFF" font-weight="700" text-anchor="middle">37 年追蹤（基線平均 53.8 ± 9.7 歲）｜每 2–4 年 FFQ 問卷</text>
+            <!-- End outcome bracket -->
+            <line x1="1040" y1="30" x2="1040" y2="168" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <rect x="936" y="6" width="166" height="24" rx="12" fill="#FFF1EB" stroke="#C2410C"/>
+            <text x="1019" y="22" font-size="11.5" font-weight="800" fill="#C2410C" text-anchor="middle">11,033 例新發失智</text>
+            <!-- Repeated FFQ dots -->
+            <g fill="#5EEAD4">
+              <circle cx="250" cy="61" r="3.5"/><circle cx="330" cy="61" r="3.5"/><circle cx="410" cy="61" r="3.5"/>
+              <circle cx="810" cy="61" r="3.5"/><circle cx="890" cy="61" r="3.5"/><circle cx="970" cy="61" r="3.5"/>
+            </g>
+            <g fill="#93C5FD">
+              <circle cx="370" cy="125" r="3.5"/><circle cx="450" cy="125" r="3.5"/><circle cx="850" cy="125" r="3.5"/>
+              <circle cx="930" cy="125" r="3.5"/><circle cx="1010" cy="125" r="3.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <table style="flex:0.9;">
+        <thead>
+          <tr>
+            <th style="width:22%;">比較項目</th>
+            <th style="width:39%;">Nurses' Health Study（NHS）</th>
+            <th style="width:39%;">Health Professionals Follow-up Study（HPFS）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>受試者與人數</td>
+            <td>美國女性護理師，<strong>n = 86,606（65.7%）</strong></td>
+            <td>美國男性醫療專業人員，<strong>n = 45,215（34.3%）</strong></td>
+          </tr>
+          <tr>
+            <td>基線年齡（SD）</td>
+            <td><strong>46.2（7.2）歲</strong>（1980 年起）</td>
+            <td><strong>53.8（9.7）歲</strong>（1986 年起）</td>
+          </tr>
+          <tr>
+            <td>排除條件（基線）</td>
+            <td colspan="2" style="text-align:center;">基線無癌症（cancer）、巴金森氏症（Parkinson disease）、失智症（dementia）</td>
+          </tr>
+          <tr>
+            <td>客觀神經心理測驗</td>
+            <td><strong>有</strong>（電話測驗 TICS 0–41 ＋ 6 項全球認知 z 分數）</td>
+            <td><strong>無</strong>（HPFS 未執行電話客觀認知測驗）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ 中位追蹤 36.8 年（IQR 28–42 年）</span>
+      <span class="pnum">03 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 EXPOSURES & OUTCOMES ==================== -->
+  <section class="slide" data-title="暴露與結局定義：三層認知評估"
+    data-notes="【主持】接著來確認研究到底怎麼「量暴露」跟「量結局」。每兩到四年一次的食物頻率問卷，主要看哪三類飲料？ 【醫師】就是含因咖啡、無因咖啡，還有茶這三類獨立暴露，並依攝取量分成四分位數，比較最高跟最低組，同時校正生活型態、飲食與人口學因子。 【主持】那三層認知結局分別代表什麼呢？ 【醫師】第一層最硬，是臨床新發失智症，透過死亡紀錄跟醫師診斷抓出來；第二層是主觀認知退化 SCD，用零到七分問卷，三分以上算個案；第三層才是 NHS 女性的電話客觀測驗。如果三層指標都在同一個方向，代表這份關聯不是單一工具造成的假象。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">01 背景與研究設計</span>
+      <h2 class="s-title">暴露與結局怎麼量？從飲食問卷到「三層認知結局」</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="card coffee" style="flex:0.95;">
+          <h3>☕ 主要暴露（Exposures）</h3>
+          <ul class="bullets" style="margin-top:4px;">
+            <li>● <strong>評估工具：</strong>經效度驗證之食物頻率問卷（FFQ），每 <strong>2–4 年</strong>重複收集一次。</li>
+            <li>● <strong>三類獨立暴露：</strong>
+              <br>　① <strong>含因咖啡</strong>（Caffeinated coffee）
+              <br>　② <strong>無因咖啡</strong>（Decaffeinated coffee）
+              <br>　③ <strong>茶類</strong>（Tea）
+            </li>
+            <li>● <strong>分組與劑量分析：</strong>依攝取量分四分位數（Q4 最高 vs Q1 最低），並以限制三次樣條評估非線性劑量反應。</li>
+            <li>● <strong>干擾因子校正：</strong>校正潛在生活型態、飲食與人口學因子後，進行兩世代結果統合（pooled analysis）。</li>
+          </ul>
+        </div>
+        <div class="col" style="flex:1.25;">
+          <div class="card coral">
+            <h3>第 1 層｜主要結局：新發失智症（Incident Dementia）</h3>
+            <p style="font-size:13.4px; line-height:1.45;">
+              透過<strong>死亡紀錄（death records）</strong>與<strong>醫師診斷（physician diagnoses）</strong>辨識，共記錄 <strong>11,033 例</strong>。優點為樣本數極大；限制為部分輕度或早期個案可能低估。
+            </p>
+          </div>
+          <div class="card amber">
+            <h3>第 2 層｜次要結局：主觀認知退化（SCD）</h3>
+            <p style="font-size:13.4px; line-height:1.45;">
+              問卷自評分數 <strong>0–7 分</strong>（分數越高代表自覺退化越明顯）；定義 <strong>≥3 分</strong>為主觀認知退化個案，反映受試者日常記憶與思緒感受。
+            </p>
+          </div>
+          <div class="card">
+            <h3>第 3 層｜次要結局：客觀認知功能（僅 NHS 女性世代）</h3>
+            <p style="font-size:13.4px; line-height:1.45;">
+              以電話神經心理測驗評估，包含 <strong>TICS 分數（0–41 分）</strong>與 <strong>Global cognition z-score（全部 6 項測驗之標準化平均 z 分數）</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="banner amber">
+        <span class="blabel">🔎 教學提醒：</span>「死亡紀錄＋醫師診斷」抓到的通常是中晚期確診失智；若同時在 SCD 與客觀測驗看到同方向訊號，代表關聯跨越多個病程階段，而非單一診斷工具的假象。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ 參考驗證：Knopman DS et al. (2010) <em>Neuroepidemiology</em> (TICS)</span>
+      <span class="pnum">04 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 PRIMARY OUTCOME: DEMENTIA RISK ==================== -->
+  <section class="slide" data-title="主要結果：含因咖啡與茶的失智風險"
+    data-notes="【主持】最精彩的核心結果來了！畫面上這張森林圖，含因咖啡、茶跟無因咖啡表現差好多喔！ 【醫師】是的！比較最高攝取組與最低攝取組，含因咖啡的失智發生率從每十萬人年三百三十例降到一百四十一例，校正後風險比 HR 為零點八二，九五信賴區間零點七六到零點八九，直接核對自 PubMed 官方摘要。 【主持】那茶類跟無因咖啡呢？ 【醫師】茶類在次級醫學摘要報告中 HR 為零點八六，每十萬人年兩百零一對上三百二十一，我們也在頁尾誠實標註建議取得全文 PDF 後二次覆核。而最關鍵的對照組「無因咖啡」，完全沒有觀察到與較低失智風險顯著相關！這強烈指向咖啡因本身或其交互作用可能是主角。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coffee">02 主要與次要實證結果</span>
+      <h2 class="s-title">主要結局：含因咖啡 HR 0.82、茶 HR 0.86，無因咖啡無顯著關聯</h2>
+    </div>
+    <div class="s-main">
+      <div class="kpi-row">
+        <div class="kpi-box coffee">
+          <div class="kpi-label">含因咖啡（Q4 最高 vs Q1 最低）</div>
+          <div class="kpi-val">HR 0.82</div>
+          <div class="kpi-sub">95% CI: 0.76–0.89<br>141 vs 330 / 10 萬人年</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-label">茶類（最高 vs 最低攝取）*</div>
+          <div class="kpi-val">HR 0.86</div>
+          <div class="kpi-sub">95% CI: 0.83–0.90<br>201 vs 321 / 10 萬人年</div>
+        </div>
+        <div class="kpi-box muted">
+          <div class="kpi-label">無因咖啡（對照暴露）</div>
+          <div class="kpi-val" style="color:var(--muted);">無顯著關聯</div>
+          <div class="kpi-sub">與失智風險降低<br>或較佳認知表現均無關聯</div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="flex:1;" onclick="openLightbox(this)">
+        <div class="chart-head">
+          <h4>失智風險比（Hazard Ratio）森林圖示意：最高 vs 最低攝取組</h4>
+          <span class="chart-tag">依 PubMed 摘要＋次級醫學摘要數值繪製｜點擊放大</span>
+        </div>
+        <div class="chart-body">
+          <svg viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="1120" height="250" fill="#FFFFFF" rx="8"/>
+            <!-- Background shaded benefit zone -->
+            <rect x="330" y="28" width="470" height="165" fill="#E6F4F1" opacity="0.55"/>
+            <text x="565" y="20" font-size="12" fill="#0F766E" font-weight="700" text-anchor="middle">← 失智風險較低（HR &lt; 1.0）</text>
+            <text x="890" y="20" font-size="12" fill="#64748B" font-weight="700" text-anchor="middle">風險較高（HR &gt; 1.0）→</text>
+            <!-- Grid lines: HR 0.7=330, 0.8=486.7, 0.9=643.3, 1.0=800, 1.1=956.7 -->
+            <g stroke="#E2E8F0" stroke-width="1.2">
+              <line x1="330" y1="28" x2="330" y2="193"/>
+              <line x1="487" y1="28" x2="487" y2="193"/>
+              <line x1="643" y1="28" x2="643" y2="193"/>
+              <line x1="957" y1="28" x2="957" y2="193"/>
+            </g>
+            <!-- Null line HR=1.0 -->
+            <line x1="800" y1="28" x2="800" y2="193" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <text x="800" y="213" font-size="12.5" font-weight="800" fill="#C2410C" text-anchor="middle">1.00 (無差異)</text>
+            <g font-size="12.5" fill="#475569" text-anchor="middle" font-weight="600">
+              <text x="330" y="213">0.70</text>
+              <text x="487" y="213">0.80</text>
+              <text x="643" y="213">0.90</text>
+              <text x="957" y="213">1.10</text>
+            </g>
+            <text x="643" y="238" font-size="12.5" fill="#334155" font-weight="700" text-anchor="middle">多變項校正後風險比（Adjusted Hazard Ratio, 95% CI）</text>
+
+            <!-- Row 1: Caffeinated coffee HR 0.82 (0.76 - 0.89) -->
+            <!-- x = 330 + (hr - 0.70) * 1566.7 -->
+            <text x="310" y="75" font-size="14.5" font-weight="800" fill="#6F4E37" text-anchor="end">含因咖啡（Q4 vs Q1）</text>
+            <line x1="424" y1="70" x2="628" y2="70" stroke="#6F4E37" stroke-width="4" stroke-linecap="round"/>
+            <line x1="424" y1="62" x2="424" y2="78" stroke="#6F4E37" stroke-width="2.5"/>
+            <line x1="628" y1="62" x2="628" y2="78" stroke="#6F4E37" stroke-width="2.5"/>
+            <circle cx="518" cy="70" r="8.5" fill="#6F4E37"/>
+            <text x="990" y="75" font-size="13.5" font-weight="800" fill="#6F4E37">0.82 (0.76–0.89)</text>
+
+            <!-- Row 2: Tea HR 0.86 (0.83 - 0.90) -->
+            <text x="310" y="128" font-size="14.5" font-weight="800" fill="#0F766E" text-anchor="end">茶類（最高 vs 最低）*</text>
+            <line x1="534" y1="123" x2="643" y2="123" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+            <line x1="534" y1="115" x2="534" y2="131" stroke="#0F766E" stroke-width="2.5"/>
+            <line x1="643" y1="115" x2="643" y2="131" stroke="#0F766E" stroke-width="2.5"/>
+            <circle cx="581" cy="123" r="8.5" fill="#0F766E"/>
+            <text x="990" y="128" font-size="13.5" font-weight="800" fill="#0F766E">0.86 (0.83–0.90)</text>
+
+            <!-- Row 3: Decaf (schematic null) -->
+            <text x="310" y="176" font-size="14.5" font-weight="700" fill="#64748B" text-anchor="end">無因咖啡</text>
+            <rect x="650" y="159" width="300" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="800" y="175" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">無顯著關聯（未取得全文確切 HR 數值）</text>
+          </svg>
+        </div>
+      </div>
+      <div class="banner coffee">
+        <span class="blabel">⚠️ 資料透明度註記：</span>含因咖啡 HR 0.82 (0.76–0.89) 直接取自 <strong>PubMed 官方摘要（PMID: 41661604）</strong>；*茶類 HR 0.86 (0.83–0.90) 與 201 vs 321 引自已發表之醫學摘要報導（PACE-CME / DocG），建議取得全文 PDF 後二次覆核。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ 兩世代統合校正結果（非原文 Figure）</span>
+      <span class="pnum">05 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 SECONDARY OUTCOMES ==================== -->
+  <section class="slide" data-title="次要結局：主觀退化與客觀認知分數"
+    data-notes="【主持】那除了失智診斷，在還沒確診之前的主觀退化跟客觀認知分數，也看得出差別嗎？ 【醫師】在主觀認知退化 SCD 方面，含因咖啡最高組盛行率是百分之七點八，最低組是百分之九點五，少了約一點七個百分點，盛行比 PR 為零點八五，相當於相對低了百分之十五。 【主持】可是我看右邊客觀測驗的表格，TICS 分數只多了零點一一分耶，這算有用嗎？ 【醫師】這正是實證醫學最棒的教學點！TICS 滿分四十一分，多零點一一分雖然達統計顯著，但幅度其實不到總分的千分之三，全球認知 z 分數差異也只有正零點零二、P 值零點零六未達顯著。大樣本容易偵測到微小差異，所以千萬別誇大成「喝咖啡會變聰明」，正確說法是「呈現溫和較佳的認知表現」。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coffee">02 主要與次要實證結果</span>
+      <h2 class="s-title">次要結局：統計顯著 ≠ 效果巨大，客觀認知差異屬「溫和」</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="chart-card" style="flex:1.15;" onclick="openLightbox(this)">
+          <div class="chart-head">
+            <h4>主觀認知退化（SCD ≥3/7）盛行率比較（含因咖啡）</h4>
+            <span class="chart-tag">依 PubMed 摘要繪製｜點擊放大</span>
+          </div>
+          <div class="chart-body">
+            <svg viewBox="0 0 540 270" xmlns="http://www.w3.org/2000/svg">
+              <rect width="540" height="270" fill="#FFFFFF" rx="8"/>
+              <!-- Y grid -->
+              <g stroke="#E2E8F0" stroke-width="1">
+                <line x1="80" y1="215" x2="490" y2="215"/>
+                <line x1="80" y1="165" x2="490" y2="165"/>
+                <line x1="80" y1="115" x2="490" y2="115"/>
+                <line x1="80" y1="65" x2="490" y2="65"/>
+              </g>
+              <g font-size="12" fill="#64748B" text-anchor="end">
+                <text x="70" y="219">0%</text>
+                <text x="70" y="169">4%</text>
+                <text x="70" y="119">8%</text>
+                <text x="70" y="69">12%</text>
+              </g>
+              <!-- Bars: 12% = 150px height => 1% = 12.5px -->
+              <!-- Q1: 9.5% => 118.75px, top y = 96.25 -->
+              <rect x="145" y="96" width="95" height="119" rx="8" fill="#94A3B8"/>
+              <text x="192" y="86" font-size="18" font-weight="800" fill="#334155" text-anchor="middle">9.5%</text>
+              <text x="192" y="238" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Q1 最低組</text>
+              <!-- Q4: 7.8% => 97.5px, top y = 117.5 -->
+              <rect x="315" y="117" width="95" height="98" rx="8" fill="#6F4E37"/>
+              <text x="362" y="107" font-size="18" font-weight="800" fill="#6F4E37" text-anchor="middle">7.8%</text>
+              <text x="362" y="238" font-size="13" font-weight="700" fill="#6F4E37" text-anchor="middle">Q4 最高組</text>
+              <!-- PR annotation -->
+              <rect x="200" y="24" width="215" height="32" rx="16" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="307" y="45" font-size="13" font-weight="800" fill="#0F766E" text-anchor="middle">PR = 0.85 (95% CI, 0.78–0.93)</text>
+              <!-- Delta arrow -->
+              <path d="M 245 100 Q 280 78 310 112" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="278" y="80" font-size="11.5" font-weight="800" fill="#C2410C" text-anchor="middle">−1.7%</text>
+            </svg>
+          </div>
+          <div class="chart-cap">兩世代統合校正：含因咖啡最高組較最低組少報 1.7 個百分點（相對低 15%）</div>
+        </div>
+
+        <div class="col" style="flex:1.15;">
+          <table style="flex:1;">
+            <thead>
+              <tr>
+                <th style="width:28%;">客觀指標（僅 NHS 女性）</th>
+                <th style="width:24%;">Q4 vs Q1 差異</th>
+                <th style="width:22%;">統計顯著性</th>
+                <th style="width:26%;">臨床判讀</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TICS 電話認知分數<br><span style="font-weight:400; color:var(--muted); font-size:11.3px;">總分 0–41 分</span></td>
+                <td><strong>+0.11 分</strong><br><span style="color:var(--muted); font-size:11.3px;">(95% CI, 0.01–0.21)</span></td>
+                <td><span style="color:#059669; font-weight:800;">達顯著</span></td>
+                <td>差距佔總分不到 0.3%，屬<strong>溫和優勢</strong></td>
+              </tr>
+              <tr>
+                <td>全球認知 z-score<br><span style="font-weight:400; color:var(--muted); font-size:11.3px;">6 項測驗標準化平均</span></td>
+                <td><strong>+0.02 SD</strong><br><span style="color:var(--muted); font-size:11.3px;">(95% CI, −0.01–0.04)</span></td>
+                <td><span style="color:#B45309; font-weight:800;">未達顯著</span><br><span style="font-size:11.3px;">(<em>P</em> = .06)</span></td>
+                <td>方向一致為正，但信賴區間跨 0</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card navy">
+            <h3>實證教學重點：雙軸判讀「P 值」與「效果量」</h3>
+            <ul class="bullets">
+              <li>● <strong>為何差距看似不大？</strong>在一般健康族群中，單一飲食習慣對數十年後的認知分數影響通常本來就是溫和的；但放在<strong>整個人群尺度</strong>仍有公共衛生意義。</li>
+              <li>● <strong>為何不能誇大宣稱？</strong>如果只對病人說「研究證明喝咖啡會變聰明」，就過度解讀了 +0.11 分的臨床意義；正確說法是「與較低失智風險及<strong>溫和較佳</strong>認知表現相關」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ PMID: 41661604（SCD 兩世代統合；TICS / z-score 僅 NHS）</span>
+      <span class="pnum">06 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 DOSE-RESPONSE ==================== -->
+  <section class="slide" data-title="非線性劑量反應：最佳飲用甜區"
+    data-notes="【主持】聽完一定很多民眾會問：那我每天喝六杯、八杯，是不是失智風險就降得越低？ 【醫師】完全不是喔！這篇研究的非線性劑量反應分析顯示，風險下降並不是一條無限往下的直線，而是呈現「平台效應」，在適中攝取量關聯就最明顯了。 【主持】所以大家最在乎的「最佳甜區」到底是多少呢？ 【醫師】大概是含因咖啡每天兩到三杯，或是茶每天一到二杯，總咖啡因在每天三百毫克附近就趨於平緩。再往上狂喝，不但沒有等比例的額外保護，反而容易換來失眠、焦慮跟心悸，得不償失！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coffee">02 主要與次要實證結果</span>
+      <h2 class="s-title">非線性劑量反應：不是喝越多越好，「適中甜區」最明顯</h2>
+    </div>
+    <div class="s-main">
+      <div class="chart-card" style="flex:1.15;" onclick="openLightbox(this)">
+        <div class="chart-head">
+          <h4>「非線性逆相關」概念示意圖（標示論文摘要報告之最顯著區間）</h4>
+          <span class="chart-tag">概念示意，非原文 Spline 圖形｜點擊放大</span>
+        </div>
+        <div class="chart-body">
+          <svg viewBox="0 0 1100 285" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1100" height="285" fill="#FFFFFF" rx="8"/>
+            <!-- Highlight sweet spot zones -->
+            <rect x="330" y="34" width="225" height="190" fill="#FEF3C7" opacity="0.65" rx="8"/>
+            <text x="442" y="25" font-size="12.5" font-weight="800" fill="#B45309" text-anchor="middle">含因咖啡最佳甜區：約 2–3 杯/日</text>
+            <rect x="200" y="54" width="150" height="170" fill="#E6F4F1" opacity="0.6" rx="8"/>
+            <text x="275" y="47" font-size="12" font-weight="800" fill="#0F766E" text-anchor="middle">茶甜區：1–2 杯/日</text>
+
+            <!-- Axes -->
+            <line x1="90" y1="224" x2="1030" y2="224" stroke="#64748B" stroke-width="2"/>
+            <line x1="90" y1="34" x2="90" y2="224" stroke="#64748B" stroke-width="2"/>
+            <!-- Null reference line -->
+            <line x1="90" y1="78" x2="1030" y2="78" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="82" y="83" font-size="12" fill="#64748B" text-anchor="end">參考基準</text>
+            <text x="82" y="180" font-size="12" fill="#0F766E" text-anchor="end" font-weight="700">風險下降</text>
+            <text x="82" y="196" font-size="12" fill="#0F766E" text-anchor="end" font-weight="700">趨於平緩</text>
+
+            <!-- Schematic Curve: Coffee -->
+            <path d="M 90 78 C 170 82, 270 158, 420 182 C 560 194, 760 188, 990 185" fill="none" stroke="#6F4E37" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Schematic Curve: Tea -->
+            <path d="M 90 78 C 145 86, 200 132, 290 148 C 430 156, 650 154, 990 156" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-dasharray="8,5" stroke-linecap="round"/>
+
+            <!-- X axis ticks -->
+            <g font-size="12.5" fill="#475569" text-anchor="middle" font-weight="600">
+              <text x="90" y="246">0 杯</text>
+              <text x="235" y="246">1 杯</text>
+              <text x="380" y="246">2 杯</text>
+              <text x="525" y="246">3 杯</text>
+              <text x="670" y="246">4 杯</text>
+              <text x="815" y="246">5 杯</text>
+              <text x="960" y="246">6+ 杯</text>
+            </g>
+            <text x="560" y="271" font-size="12.5" fill="#334155" font-weight="700" text-anchor="middle">每日飲用量（杯／日）｜超過適中區間後，保護關聯呈現平台效應（非無限下降）</text>
+
+            <!-- Legend -->
+            <rect x="740" y="42" width="270" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <line x1="758" y1="62" x2="795" y2="62" stroke="#6F4E37" stroke-width="4.5"/>
+            <text x="805" y="67" font-size="12.5" fill="#334155" font-weight="700">含因咖啡（概念曲線）</text>
+            <line x1="758" y1="84" x2="795" y2="84" stroke="#0F766E" stroke-width="3.5" stroke-dasharray="7,4"/>
+            <text x="805" y="89" font-size="12.5" fill="#334155" font-weight="700">茶類（概念曲線）</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="row" style="flex:0.7;">
+        <div class="card coffee" style="flex:1;">
+          <h3>☕ 含因咖啡：約 2–3 杯／日</h3>
+          <p style="font-size:13.2px; line-height:1.45;">非線性逆相關在每日約 <strong>2 至 3 杯</strong>最為明顯。再多喝並未持續大幅壓低風險，反而可能增加失眠、焦慮或心悸。</p>
+        </div>
+        <div class="card" style="flex:1;">
+          <h3>🍵 茶類：約 1–2 杯／日</h3>
+          <p style="font-size:13.2px; line-height:1.45;">在每日約 <strong>1 至 2 杯</strong>呈現最顯著的保護關聯，對無法喝太多咖啡的民眾是溫和的日常選項（亦含兒茶素與茶胺酸）。</p>
+        </div>
+        <div class="card amber" style="flex:1;">
+          <h3>⚖️ 總咖啡因：約 300 mg／日附近平緩</h3>
+          <p style="font-size:13.2px; line-height:1.45;">若同時喝咖啡與茶，可留意<strong>總咖啡因量</strong>。一般健康成人安全建議上限約 400 mg／日（依個人睡眠與心血管狀態調整）。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ 註：本圖依摘要「nonlinear inverse associations」繪製概念示意，非原文 eFigure</span>
+      <span class="pnum">07 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 MECHANISMS ==================== -->
+  <section class="slide" data-title="生物機轉假說：為何咖啡因是關鍵？"
+    data-notes="【主持】醫師，如果從神經生物學來看，為什麼「有因咖啡跟茶」有關聯，「無因咖啡」卻沒看到？這四大假說幫我們白話整理一下吧！ 【醫師】第一是腺苷 A2A 受體拮抗：咖啡因能穿過血腦屏障，調節神經傳導跟突觸可塑性；第二在阿茲海默小鼠實驗中，長期咖啡因與 A beta 堆積減少和記憶保護有關。 【主持】那咖啡跟茶裡面的植化素也有幫忙嗎？ 【醫師】當然！第三點就是綠原酸、兒茶素等多酚的抗氧化與抗發炎作用，或許跟咖啡因產生協同效果；第四點則是長期適度咖啡攝取與較低心血管風險相關，對腦血管也是間接保護。不過別忘了每個人肝臟 CYP1A2 代謝速度不同，對睡眠跟心悸的耐受度差異非常大，建議一定要個人化！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">03 生物機轉與批判評讀</span>
+      <h2 class="s-title">為何「有因」有效、「無因」沒看到？4 大神經保護假說</h2>
+    </div>
+    <div class="s-main">
+      <div class="mech-grid">
+        <div class="mech-card coffee">
+          <div class="mech-icon">🧠</div>
+          <h4>1. 腺苷 A2A 受體拮抗（Adenosine Antagonism）</h4>
+          <p>咖啡因可穿越血腦屏障，拮抗腦內腺苷 A1／A2A 受體，調節神經傳導物質釋放、維持警覺與突觸可塑性，並在動物實驗中減輕 Aβ 誘發的記憶受損。</p>
+          <div class="mech-ref">文獻：Dall'Igna et al. (2007) <em>Exp Neurol</em> ｜ PMID: 17007839</div>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">🧪</div>
+          <h4>2. 類澱粉蛋白與神經發炎調節（Preclinical）</h4>
+          <p>阿茲海默症小鼠模型研究顯示，長期攝取咖啡因與腦內 Aβ 生成減少及認知表現保護相關，提示潛在的病理調節作用（但人體因果仍待 RCT 驗證）。</p>
+          <div class="mech-ref">文獻：Arendash et al. (2006, 2009) <em>Neuroscience / JAD</em> ｜ PMID: 16938404, 19581722</div>
+        </div>
+        <div class="mech-card amber">
+          <div class="mech-icon">🌿</div>
+          <h4>3. 多酚、緑原酸與抗氧化防線</h4>
+          <p>咖啡與茶富含多酚（綠原酸、兒茶素等），具有抗氧化與調節慢性發炎的特性。無因咖啡雖仍含部分多酚，但與<strong>咖啡因的協同效果</strong>可能是關鍵差異。</p>
+          <div class="mech-ref">文獻：Socała et al. (2020) <em>IJMS</em> ｜ Manach et al. (2004) <em>AJCN</em></div>
+        </div>
+        <div class="mech-card navy">
+          <div class="mech-icon">❤️</div>
+          <h4>4. 血管代謝與胰島素敏感度保護</h4>
+          <p>腦健康與心血管代謝密不可分。長期適度攝取咖啡與較低心血管風險相關，且動物實驗提示咖啡因可預防糖尿病相關的海馬迴突觸毒性。</p>
+          <div class="mech-ref">文獻：Ding et al. (2014) <em>Circulation</em> ｜ Duarte et al. (2012) <em>PLoS One</em></div>
+        </div>
+      </div>
+      <div class="banner">
+        <span class="blabel">🧬 進階思考：個體差異（Pharmacogenetics）：</span>咖啡因主要由肝臟 <strong>CYP1A2</strong> 代謝，不同人的代謝快慢、對睡眠的敏感度與焦慮反應差異很大（Nehlig, 2018 <em>Pharmacol Rev</em>），臨床建議必須<strong>個人化</strong>。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：引用自 Zhang Y et al. (2026) <em>JAMA</em> 參考文獻清單（PubMed XML 核對 PMID）</span>
+      <span class="pnum">08 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 CRITICAL APPRAISAL ==================== -->
+  <section class="slide" data-title="批判評讀：觀察性研究的 5 大限制"
+    data-notes="【主持】身為嚴謹的醫師跟學習者，我們不能只報喜不報憂。判讀這篇 JAMA 2026 研究時，哪五個限制一定要記住？ 【醫師】第一，它是觀察性研究，不等於隨機對照試驗，沒辦法證明「因果關係」；第二，雖然追蹤長達四十三年降低風險，還是不能完全排除早期退化改變習慣的反向因果。 【主持】另外在族群外推跟量測方面呢？ 【醫師】第三，受試者主要是美國醫療專業人員，外推到台灣或不同飲茶文化要保留空間；第四，自填問卷很難區分有沒有加糖加奶，所以千萬別拿含糖拿鐵當健康飲品，死亡與診斷紀錄也可能漏報早期個案；第五，客觀差異偏溫和，絕對不能取代三高控制、規律運動、睡眠跟聽力矯正！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 生物機轉與批判評讀</span>
+      <h2 class="s-title">教學必修：判讀 JAMA 2026 時，不可忽略的 5 個研究限制</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">評讀維度</th>
+            <th style="width:43%;">限制內容與潛在偏差</th>
+            <th style="width:35%;">臨床溝通與教學解讀</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. 因果推論限制<br><span style="font-weight:400; color:var(--muted); font-size:11px;">Residual Confounding</span></td>
+            <td>屬<strong>前瞻性觀察性世代</strong>而非 RCT；即便調整大量生活與飲食因子，仍可能有未量測到的殘留干擾（如社交活動、睡眠品質差異）。</td>
+            <td>應說「<strong>相關（associated with）</strong>」，避免說成「喝咖啡<strong>可以預防／治療</strong>失智」。</td>
+          </tr>
+          <tr>
+            <td>2. 反向因果風險<br><span style="font-weight:400; color:var(--muted); font-size:11px;">Reverse Causation</span></td>
+            <td>亞臨床失智可能早於診斷 10–20 年影響作息與飲食習慣，導致「因為開始退化才少喝咖啡」。</td>
+            <td>本篇長達 43 年重複測量已大幅降低此風險，但仍不可完全排除。</td>
+          </tr>
+          <tr>
+            <td>3. 外推性限制<br><span style="font-weight:400; color:var(--muted); font-size:11px;">Generalizability</span></td>
+            <td>受試者為美國醫療專業人員（白人佔多數、社經與健康識能較高），且客觀測驗<strong>僅限 NHS 女性</strong>。</td>
+            <td>套用到台灣／東亞族群或不同茶飲文化（綠茶、烏龍茶）時，應審慎看待劑量差異。</td>
+          </tr>
+          <tr>
+            <td>4. 測量與診斷誤差<br><span style="font-weight:400; color:var(--muted); font-size:11px;">Ascertainment</span></td>
+            <td>飲食依賴自填 FFQ（難精確區分沖泡法、烘焙度、是否加糖奶）；失智靠死亡紀錄與醫師診斷，易低估早期輕度個案。</td>
+            <td>衛教時應提醒：重點是<strong>無糖／少糖黑咖啡或原味茶</strong>，不是高糖咖啡飲品。</td>
+          </tr>
+          <tr>
+            <td>5. 臨床效果幅度<br><span style="font-weight:400; color:var(--muted); font-size:11px;">Effect Size</span></td>
+            <td>客觀認知差距僅 <strong>TICS +0.11 分</strong>、全球認知 z-score <em>P</em> = .06，效果屬溫和輔助級。</td>
+            <td>不可取代有強實證的核心護腦措施：<strong>控制三高、規律運動、充足睡眠、聽力矯正</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner coral">
+        <span class="blabel">🩺 門診常見誤解警示：</span>若患者原本<strong>不喝咖啡因飲料</strong>、或有嚴重失眠、胃食道逆流、未控制高血壓／心律不整，<strong>切勿</strong>為了「防失智」強迫開始喝咖啡！
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 ｜ 實證醫學批判評讀框架（CASP Cohort Checklist 觀點）</span>
+      <span class="pnum">09 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 INTERACTIVE SIMULATOR ==================== -->
+  <section class="slide" data-title="互動模擬器：每日咖啡因與最佳甜區"
+    data-notes="【主持】這一頁是我們特別設計的互動工具！「每日咖啡因估計與 JAMA 2026 甜區模擬器」。大家可以自己拖動滑桿玩玩看！ 【醫師】我們用一般美式咖啡每杯九十五毫克、茶四十七毫克、無因咖啡三毫克來估算每日總咖啡因。拖動滑桿時，右邊會即時比對是不是落在 JAMA 2026 的適中甜區，以及有沒有超過一般成人每天四百毫克的建議上限。 【主持】左下角還有四個敏感條件按鈕可以勾選耶！ 【醫師】對，如果長輩有失眠、心悸焦慮、高血壓沒控制好，或是胃食道逆流跟懷孕，就算沒超過四百毫克，系統也會提醒優先減量、改到上午喝，或乾脆不靠咖啡因，把護腦重心放回運動跟睡眠！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge amber">04 互動模擬器與測驗</span>
+      <h2 class="s-title">互動工具：每日咖啡因估計與「JAMA 2026 甜區」模擬器</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slCoffee">☕ 含因咖啡（約 95 mg 咖啡因／杯 240 mL）</label>
+              <span class="slider-val" id="valCoffee">2 杯</span>
+            </div>
+            <input type="range" id="slCoffee" min="0" max="6" step="1" value="2">
+            <div class="slider-hint">JAMA 2026 關聯最明顯區間：約 2–3 杯／日</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slTea">🍵 茶類（約 47 mg 咖啡因／杯 240 mL）</label>
+              <span class="slider-val" id="valTea">1 杯</span>
+            </div>
+            <input type="range" id="slTea" min="0" max="6" step="1" value="1">
+            <div class="slider-hint">JAMA 2026 關聯最明顯區間：約 1–2 杯／日</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slDecaf">🫗 無因咖啡（約 3 mg 咖啡因／杯 240 mL）</label>
+              <span class="slider-val" id="valDecaf">0 杯</span>
+            </div>
+            <input type="range" id="slDecaf" min="0" max="4" step="1" value="0">
+            <div class="slider-hint">JAMA 2026 未見與較低失智風險顯著相關</div>
+          </div>
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:6px;">個人敏感／健康條件（點擊切換）</div>
+            <div class="toggle-grid">
+              <button type="button" class="tog-btn" data-flag="insomnia" onclick="toggleFlag(this)"><span>☐</span> 失眠／睡眠淺</button>
+              <button type="button" class="tog-btn" data-flag="palp" onclick="toggleFlag(this)"><span>☐</span> 心悸／焦慮</button>
+              <button type="button" class="tog-btn" data-flag="bp" onclick="toggleFlag(this)"><span>☐</span> 高血壓未穩定</button>
+              <button type="button" class="tog-btn" data-flag="gerd" onclick="toggleFlag(this)"><span>☐</span> 胃食道逆流／懷孕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <span class="sim-badge" id="simBadge" style="background:var(--teal-soft); color:var(--teal);">✅ 位於適中甜區</span>
+            <div style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+                <span style="font-weight:700; color:var(--slate);">估計每日總咖啡因</span>
+                <strong id="simMgLabel" style="color:var(--navy); font-size:15px;">237 mg / 日</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="meterFill" style="width:47%;"></div></div>
+              <div class="meter-marks"><span>0 mg</span><span>~300 mg (甜區參考)</span><span>400 mg (成人上限)</span><span>500+</span></div>
+            </div>
+          </div>
+
+          <div class="sim-stat-grid">
+            <div class="sim-stat">
+              <small>對照 JAMA 2026 觀察區間</small>
+              <strong id="simZone">咖啡適中＋茶適中</strong>
+            </div>
+            <div class="sim-stat">
+              <small>咖啡因代謝提醒</small>
+              <strong id="simTiming">建議午後減少飲用</strong>
+            </div>
+          </div>
+
+          <div class="sim-advice" id="simAdvice">
+            您的設定落在 JAMA 2026 研究中與較低失智風險關聯最明顯的「適中攝取區間」。建議優先選擇無糖／少糖黑咖啡與原味茶，並避免影響夜間深睡。
+          </div>
+
+          <div style="font-size:10.8px; color:var(--muted); line-height:1.35;">
+            註：咖啡因含量依沖泡方式與杯量而異（本工具以一般美式／茶包平均估算，僅供衛教示意，非醫療處方）。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>教學互動模組｜參考標準：Zhang Y et al. (2026) <em>JAMA</em> ＋ FDA 一般健康成人咖啡因建議上限（400 mg/日）</span>
+      <span class="pnum">10 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S11 QUIZ ==================== -->
+  <section class="slide" data-title="互動小測驗：3 題臨床判讀快問快答"
+    data-notes="【主持】來做個三題快問快答，驗收一下今天的讀 paper 功力！第一題：為什麼研究要特別把含因跟無因咖啡分開看？ 【醫師】答案是 B！如果只是愛喝咖啡的人整體比較健康，那無因咖啡應該也要有一樣的效果；現在只有含因跟茶出現逆相關，就能幫我們聚焦在咖啡因本身的線索，但仍不能替代 RCT 證明因果。 【主持】第二題：TICS 電話分數平均高零點一一分，代表什麼？答案是 C：統計達顯著但臨床幅度溫和，不能誇大成大幅改善！那第三題呢？六十八歲高血壓患者原本不喝咖啡，想開始每天喝五六杯防失智？ 【醫師】答案當然是 A！不要勉強或超量喝。研究最佳區間也只有兩到三杯，而且是觀察關聯，高血壓患者應該優先顧好血壓、睡眠與運動才是最實證的護腦之道！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge amber">04 互動模擬器與測驗</span>
+      <h2 class="s-title">互動測驗：3 題關鍵判讀快問快答（點擊選項看即時解析）</h2>
+    </div>
+    <div class="s-main">
+      <div class="quiz-grid">
+        <div class="q-card" data-ans="1">
+          <div class="q-num">QUESTION 01｜方法學</div>
+          <h4>這篇 JAMA 2026 研究特別將「含因咖啡」與「無因咖啡」分開分析，最重要的科學意義是什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, 0)">A. 證明無因咖啡會增加失智風險</button>
+          <button class="q-opt" onclick="answerQuiz(this, 1)">B. 協助區分保護關聯是否來自「咖啡因」本身，而非僅是飲用者的健康生活偏差</button>
+          <button class="q-opt" onclick="answerQuiz(this, 2)">C. 取代隨機對照試驗（RCT）直接證明因果關係</button>
+          <div class="q-fb">✅ 正解 B。含因咖啡與茶有顯著逆相關、無因咖啡卻無，強烈指向咖啡因（或其交互作用）可能是關鍵驅動因子；但仍無法完全替代 RCT 證明因果。</div>
+        </div>
+
+        <div class="q-card" data-ans="2">
+          <div class="q-num">QUESTION 02｜結果解讀</div>
+          <h4>NHS 女性世代中，含因咖啡最高組的 TICS 分數平均高 0.11 分（0–41 分；95% CI, 0.01–0.21）。下列哪項解讀最正確？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, 0)">A. 喝咖啡能讓記憶力大幅進步、逆轉輕度認知障礙</button>
+          <button class="q-opt" onclick="answerQuiz(this, 1)">B. 結果未達統計顯著，代表完全沒有任何研究價值</button>
+          <button class="q-opt" onclick="answerQuiz(this, 2)">C. 達統計顯著但臨床幅度溫和，不可過度解讀為個人大幅改善</button>
+          <div class="q-fb">✅ 正解 C。+0.11 分僅佔 41 分總分不到 0.3%，且全球認知 z-score (+0.02, P=.06) 未達顯著；大樣本易偵測微小差異，解讀須兼顧統計顯著與臨床效果量。</div>
+        </div>
+
+        <div class="q-card" data-ans="0">
+          <div class="q-num">QUESTION 03｜門診溝通</div>
+          <h4>68 歲高血壓患者原本不喝咖啡，看到新聞後問：「我是不是應該開始每天喝 5–6 杯咖啡來防失智？」最適合的回答是？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, 0)">A. 不建議勉強或超量喝；研究最佳區間僅約 2–3 杯且屬觀察關聯，優先顧好血壓、睡眠與運動</button>
+          <button class="q-opt" onclick="answerQuiz(this, 1)">B. 可以，咖啡喝越多，失智風險就一定越低</button>
+          <button class="q-opt" onclick="answerQuiz(this, 2)">C. 只要每天喝 6 杯含糖拿鐵，就可以完全免於阿茲海默症</button>
+          <div class="q-fb">✅ 正解 A。劑量反應呈非線性，超過約 2–3 杯咖啡／1–2 杯茶後並無持續大幅獲益；若原本不喝或合併高血壓、失眠，更不應強迫開始或超量飲用。</div>
+        </div>
+      </div>
+      <div class="banner">
+        <span class="blabel">💡 總結心法：</span>好的醫學衛教不是「追新聞喊口號」，而是把<strong>證據強度、效果大小、安全上限與個人差異</strong>一次講清楚！
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>互動臨床判讀練習｜依據 Zhang Y et al. (2026) <em>JAMA</em>, 335(11):961–974 實證數據設計</span>
+      <span class="pnum">11 / 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== S12 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結重點與完整參考文獻"
+    data-notes="【主持】最後一頁，我們用四句話把今天的 JAMA 2026 咖啡、茶與失智風險重點一次打包帶走！ 【醫師】第一，十三萬人追蹤四十三年顯示，含因咖啡與茶跟較低失智風險相關，含因咖啡 HR 零點八二；第二，無因咖啡沒有顯著保護訊號，指向咖啡因或其協同機制可能是關鍵。 【主持】第三，非線性逆相關在咖啡每天兩到三杯、或茶一到二杯最明顯，不是喝越多越好；第四，這屬於觀察性研究而且客觀分數差異溫和，只能當生活上的溫和加分，不能取代運動、三高控制、睡眠與聽力矯正！ 【醫師】右下方也附上所有核心與機轉文獻的 DOI 跟 PMID，方便大家教學引用。感謝大家的收看，我們下次見！ 【主持】大家拜拜！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">總結與文獻出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 完整期刊參考文獻</h2>
+    </div>
+    <div class="s-main">
+      <div class="take-grid">
+        <div class="take-box coffee">
+          <h4>① 有因咖啡與茶呈逆相關</h4>
+          <p>13.1 萬人追蹤 43 年：含因咖啡 Q4 vs Q1 <strong>HR 0.82</strong>、SCD <strong>PR 0.85</strong>；茶亦呈現類似保護關聯。</p>
+        </div>
+        <div class="take-box navy">
+          <h4>② 無因咖啡未見保護訊號</h4>
+          <p>與失智風險降低或較佳認知表現均無顯著關聯，指向<strong>咖啡因</strong>或其協同機制可能是關鍵。</p>
+        </div>
+        <div class="take-box amber">
+          <h4>③ 適中區間最明顯</h4>
+          <p>非線性逆相關在<strong>咖啡 2–3 杯／日</strong>或<strong>茶 1–2 杯／日</strong>最顯著，不是喝越多越好。</p>
+        </div>
+        <div class="take-box">
+          <h4>④ 輔助習慣而非萬靈丹</h4>
+          <p>屬觀察性研究且客觀分數差異溫和；不可取代運動、三高控制、睡眠與聽力矯正。</p>
+        </div>
+      </div>
+
+      <div class="ref-cols">
+        <div class="ref-box">
+          <h4>核心導讀主文獻（Primary Article）</h4>
+          <ul class="ref-list">
+            <li><strong>Zhang Y, Liu Y, Li Y, Li Y, Gu X, Kang JH, Eliassen AH, Wang M, Rimm EB, Willett WC, Hu FB, Stampfer MJ, Wang DD.</strong> Coffee and Tea Intake, Dementia Risk, and Cognitive Function. <em>JAMA</em>. 2026;335(11):961–974. doi: <code>10.1001/jama.2025.27259</code> | PMID: <code>41661604</code> | PMCID: <code>PMC12887839</code></li>
+            <li><strong>次級醫學摘要參考（茶類 HR 與發生率數字）：</strong>PACE-CME / DocG Medical Summaries 報導之 Zhang et al. (2026) 摘述；待取得本地全文 PDF 後二次核對 eTables。</li>
+            <li><strong>資料透明度聲明：</strong>本簡報 URL（jamanetwork.com fullarticle/2844764）受 Cloudflare 防護且本地 OB 尚無對應 PDF，故所有視覺化均為依 PubMed / 摘要實證數據繪製之教學 SVG 圖表，絕無假冒期刊原圖。</li>
+          </ul>
+        </div>
+        <div class="ref-box">
+          <h4>引用之背景與機轉文獻（引自主文 Reference List）</h4>
+          <ul class="ref-list">
+            <li><strong>Dall'Igna OP et al.</strong> (2007) Caffeine and adenosine A2A receptor antagonists prevent beta-amyloid-induced cognitive deficits in mice. <em>Exp Neurol</em>. 203(1):241–245. PMID: <code>17007839</code></li>
+            <li><strong>Arendash GW et al.</strong> (2006) Caffeine protects Alzheimer's mice against cognitive impairment and reduces brain beta-amyloid production. <em>Neuroscience</em>. 142(4):941–952. PMID: <code>16938404</code></li>
+            <li><strong>Arendash GW et al.</strong> (2009) Caffeine reverses cognitive impairment and decreases brain Aβ levels in aged AD mice. <em>J Alzheimers Dis</em>. 17(3):661–680. PMID: <code>19581722</code></li>
+            <li><strong>Socała K et al.</strong> (2020) Neuroprotective effects of coffee bioactive compounds: a review. <em>Int J Mol Sci</em>. 22(1):107. PMID: <code>33374338</code></li>
+            <li><strong>Ding M et al.</strong> (2014) Long-term coffee consumption and risk of cardiovascular disease. <em>Circulation</em>. 129(6):643–659. PMID: <code>24201300</code></li>
+            <li><strong>Nehlig A.</strong> (2018) Interindividual differences in caffeine metabolism. <em>Pharmacol Rev</em>. 70(2):384–411. PMID: <code>29514871</code></li>
+            <li><strong>Knopman DS et al.</strong> (2010) Validation of the TICS-Modified. <em>Neuroepidemiology</em>. 34(1):34–42. PMID: <code>19893327</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>2026 阿茲海默病衛教與教學系列 ｜ 零合成假醫學圖・嚴謹標註實證來源</span>
+      <span class="pnum">12 / 12</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom Controls -->
+<audio id="slideAudio" preload="auto"></audio>
+<div class="controls">
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="ctrlCounter" style="min-width:52px; text-align:center; font-weight:700;">1 / 12</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnPlay" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn active" id="btnAuto" onclick="toggleAutoPlay()">連播：開</button>
+  <button class="ctrl-btn" id="btnRate" onclick="cycleRate()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="toggleGrid()">☰ 總覽</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">📝 講稿</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨 PDF</button>
+</div>
+
+<!-- Notes Drawer -->
+<div class="notes-drawer" id="notesDrawer">
+  <h5 id="notesTitle">講者備忘</h5>
+  <p id="notesBody"></p>
+</div>
+
+<!-- Lightbox for SVG Charts -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" id="lightboxInner"></div>
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<!-- Slide Overview Grid -->
+<div class="grid-modal" id="gridModal">
+  <div style="max-width:1120px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h3 style="font-size:20px;">投影片總覽（共 12 頁）</h3>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (G / Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  let autoPlay = true;
+  const rates = [0.9, 1.0, 1.25];
+  let rateIdx = 1;
+  const audioEl = document.getElementById('slideAudio');
+
+  function audioPath(idx) {
+    return `assets/audio/slide_${String(idx + 1).padStart(2, '0')}.mp3`;
+  }
+
+  function updatePlayBtn() {
+    const btn = document.getElementById('btnPlay');
+    const playing = !audioEl.paused && !audioEl.ended;
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+
+  function toggleAudio() {
+    if (!audioEl.src.endsWith(audioPath(cur))) {
+      audioEl.src = audioPath(cur);
+      audioEl.playbackRate = rates[rateIdx];
+    }
+    if (audioEl.paused) {
+      audioEl.play().then(updatePlayBtn).catch(() => updatePlayBtn());
+    } else {
+      audioEl.pause();
+      updatePlayBtn();
+    }
+  }
+
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = `連播：${autoPlay ? '開' : '關'}`;
+    btn.classList.toggle('active', autoPlay);
+  }
+
+  function cycleRate() {
+    rateIdx = (rateIdx + 1) % rates.length;
+    audioEl.playbackRate = rates[rateIdx];
+    document.getElementById('btnRate').textContent = `${rates[rateIdx]}x`;
+  }
+
+  audioEl.addEventListener('play', updatePlayBtn);
+  audioEl.addEventListener('pause', updatePlayBtn);
+  audioEl.addEventListener('ended', () => {
+    updatePlayBtn();
+    if (autoPlay && cur < total - 1) {
+      renderSlide(cur + 1, true);
+    }
+  });
+
+  function renderSlide(idx, playAfter = false) {
+    const wasPlaying = !audioEl.paused && !audioEl.ended;
+    cur = Math.max(0, Math.min(total - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('ctrlCounter').textContent = `${cur + 1} / ${total}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / total) * 100}%`;
+    document.getElementById('notesTitle').textContent = `Slide ${String(cur + 1).padStart(2, '0')} 雙人對談講稿｜${slides[cur].dataset.title || ''}`;
+    document.getElementById('notesBody').textContent = slides[cur].dataset.notes || '';
+    audioEl.pause();
+    audioEl.src = audioPath(cur);
+    audioEl.playbackRate = rates[rateIdx];
+    if (playAfter || (autoPlay && wasPlaying)) {
+      audioEl.play().then(updatePlayBtn).catch(() => updatePlayBtn());
+    } else {
+      updatePlayBtn();
+    }
+  }
+
+  function goSlide(idx) { renderSlide(idx); }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+
+  function openLightbox(card) {
+    const svg = card.querySelector('svg');
+    if (!svg) return;
+    const inner = document.getElementById('lightboxInner');
+    inner.innerHTML = '';
+    inner.appendChild(svg.cloneNode(true));
+    const head = card.querySelector('h4');
+    const cap = card.querySelector('.chart-cap');
+    document.getElementById('lightboxCap').textContent = [head ? head.textContent : '', cap ? cap.textContent : ''].filter(Boolean).join(' — ');
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function toggleGrid() {
+    const modal = document.getElementById('gridModal');
+    const isOpen = modal.classList.toggle('open');
+    if (isOpen) {
+      const list = document.getElementById('gridList');
+      list.innerHTML = slides.map((s, i) => `
+        <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i}); toggleGrid();">
+          <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+          <div class="gtitle">${s.dataset.title || ''}</div>
+        </div>`).join('');
+    }
+  }
+
+  // Interactive Quiz
+  function answerQuiz(btn, choice) {
+    const card = btn.closest('.q-card');
+    if (card.dataset.done === '1') return;
+    const ans = Number(card.dataset.ans);
+    const opts = card.querySelectorAll('.q-opt');
+    opts.forEach((o, i) => {
+      if (i === ans) o.classList.add('correct');
+      else if (i === choice) o.classList.add('wrong');
+    });
+    card.querySelector('.q-fb').classList.add('show');
+    card.dataset.done = '1';
+  }
+
+  // Interactive Caffeine Simulator
+  const flags = { insomnia: false, palp: false, bp: false, gerd: false };
+  function toggleFlag(btn) {
+    const k = btn.dataset.flag;
+    flags[k] = !flags[k];
+    btn.classList.toggle('on', flags[k]);
+    btn.querySelector('span').textContent = flags[k] ? '☑' : '☐';
+    updateSim();
+  }
+
+  function updateSim() {
+    const coffee = Number(document.getElementById('slCoffee').value);
+    const tea = Number(document.getElementById('slTea').value);
+    const decaf = Number(document.getElementById('slDecaf').value);
+    document.getElementById('valCoffee').textContent = `${coffee} 杯`;
+    document.getElementById('valTea').textContent = `${tea} 杯`;
+    document.getElementById('valDecaf').textContent = `${decaf} 杯`;
+
+    const mg = coffee * 95 + tea * 47 + decaf * 3;
+    document.getElementById('simMgLabel').textContent = `${mg} mg / 日`;
+    const pct = Math.min(100, Math.round((mg / 500) * 100));
+    const fill = document.getElementById('meterFill');
+    fill.style.width = `${pct}%`;
+
+    const cZone = coffee === 0 ? '未飲用' : (coffee <= 1 ? '低於甜區' : (coffee <= 3 ? '甜區 (2–3)' : '高於甜區'));
+    const tZone = tea === 0 ? '未飲用' : (tea <= 2 ? '甜區 (1–2)' : '高於甜區');
+    document.getElementById('simZone').textContent = `咖啡${cZone}｜茶${tZone}`;
+
+    const activeFlags = Object.entries(flags).filter(([, v]) => v).map(([k]) => k);
+    const hasRisk = activeFlags.length > 0;
+    const badge = document.getElementById('simBadge');
+    const out = document.getElementById('simOut');
+    const advice = document.getElementById('simAdvice');
+    const timing = document.getElementById('simTiming');
+
+    if (mg > 400 || (hasRisk && mg >= 200)) {
+      fill.style.background = '#C2410C';
+      badge.style.background = '#FFF1EB';
+      badge.style.color = '#C2410C';
+      badge.textContent = mg > 400 ? '⚠️ 超過一般建議上限 (400 mg)' : '⚠️ 合併敏感條件，建議減量';
+      out.style.borderColor = '#C2410C';
+      timing.textContent = '優先減量或改早間';
+      advice.style.background = '#FFF1EB';
+      advice.style.borderColor = '#C2410C';
+      advice.textContent = mg > 400
+        ? '已超過一般健康成人咖啡因建議上限（約 400 mg／日）。JAMA 2026 顯示超過適中量後保護關聯趨於平緩，多喝不會更防失智，反而提高失眠、焦慮與心悸風險。'
+        : '您勾選了睡眠、心血管或腸胃敏感條件。即使仍在 400 mg 以下，也建議優先與醫師討論是否減量、提前到上午飲用，或改以無咖啡因方式保養腦健康。';
+    } else if (mg === 0) {
+      fill.style.background = '#64748B';
+      badge.style.background = '#F1F5F9';
+      badge.style.color = '#475569';
+      badge.textContent = 'ℹ️ 無咖啡因攝取';
+      out.style.borderColor = '#94A3B8';
+      timing.textContent = '無須刻意開始';
+      advice.style.background = '#F8FAFC';
+      advice.style.borderColor = '#CBD5E1';
+      advice.textContent = '若您原本就不習慣喝咖啡或茶，不需要只為了這篇觀察性研究而強迫開始飲用；規律運動、三高控制、睡眠與聽力矯正的護腦實證強度更高。';
+    } else if ((coffee >= 2 && coffee <= 3) || (tea >= 1 && tea <= 2)) {
+      fill.style.background = '#0F766E';
+      badge.style.background = '#E6F4F1';
+      badge.style.color = '#0F766E';
+      badge.textContent = '✅ 位於 JAMA 2026 適中甜區';
+      out.style.borderColor = '#0F766E';
+      timing.textContent = '建議午後減少飲用';
+      advice.style.background = '#E6F4F1';
+      advice.style.borderColor = '#0F766E';
+      advice.textContent = '您的攝取量落在 JAMA 2026 研究中與較低失智風險關聯最明顯的「適中區間」（咖啡 2–3 杯或茶 1–2 杯）。建議選擇無糖／少糖版本，並留意不干擾夜間深睡。';
+    } else {
+      fill.style.background = '#D97706';
+      badge.style.background = '#FEF3C7';
+      badge.style.color = '#B45309';
+      badge.textContent = '👌 溫和攝取範圍';
+      out.style.borderColor = '#D97706';
+      timing.textContent = '依睡眠耐受度調整';
+      advice.style.background = '#FEF3C7';
+      advice.style.borderColor = '#D97706';
+      advice.textContent = '目前咖啡因量在一般成人安全範圍內。若無睡眠或腸胃不適，適度維持現況即可，不需要刻意大幅增加杯數。';
+    }
+  }
+
+  ['slCoffee', 'slTea', 'slDecaf'].forEach(id => document.getElementById(id).addEventListener('input', updateSim));
+  updateSim();
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key.toLowerCase() === 'p') { toggleAudio(); }
+    else if (e.key.toLowerCase() === 'n') { toggleNotes(); }
+    else if (e.key.toLowerCase() === 'g') { toggleGrid(); }
+    else if (e.key === 'Escape') {
+      closeLightbox();
+      document.getElementById('gridModal').classList.remove('open');
+      document.getElementById('notesDrawer').classList.remove('open');
+      document.getElementById('btnNotes').classList.remove('active');
+    }
+  });
+
+  // URL param ?video=1 and ?slide=N support for headless screenshots
+  const params = new URLSearchParams(location.search);
+  if (params.get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+  const startSlide = Number(params.get('slide'));
+  if (!Number.isNaN(startSlide) && startSlide >= 1 && startSlide <= total) {
+    renderSlide(startSlide - 1);
+  } else {
+    renderSlide(0);
+  }
+</script>
+</body>
+</html>
